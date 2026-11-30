@@ -811,6 +811,48 @@ html,body{touch-action:manipulation;overscroll-behavior:none}
 #home .tile{padding:1vh .8vh!important}
 #home .tile .ic img,#home .tile .svgico{height:4.2vh!important}
 #home .sponsor .frame{width:60%!important;margin-left:auto;margin-right:auto}
+
+/* v19 · ¿Qué hago hoy? minimalista + fecha estilo iOS */
+.today{padding:1.6vh 2vh 1.3vh!important;background:linear-gradient(165deg,#ffffff14,#ffffff06)!important;-webkit-backdrop-filter:blur(2vh);backdrop-filter:blur(2vh);border:1px solid #f3cf7a55!important;border-radius:2.6vh!important;box-shadow:0 1.4vh 3.2vh #0008,inset 0 1px 0 #ffffff22!important;transition:transform .15s}
+.today:active{transform:scale(.985)}
+.today::before{background:radial-gradient(circle at 100% 0%,#f3cf7a1f,transparent 50%)!important}
+.today .qh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.3vh}
+.today .qh b{font-family:Gloock,Georgia,serif;font-weight:400;font-size:3vh;color:#fff4dc;letter-spacing:.01em}
+.today .qh span{font-size:1.7vh;font-weight:300;color:#f3cf7a;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.today .qb{display:flex;align-items:stretch;gap:1.8vh}
+.today .cal{flex:none;width:9.6vh;border-radius:1.8vh;overflow:hidden;background:#f6f0e1;box-shadow:0 .6vh 1.4vh #0007;display:flex;flex-direction:column;align-items:center;text-align:center}
+.today .cal i{display:block;width:100%;font-style:normal;font-size:1.25vh;font-weight:600;letter-spacing:.16em;color:#fff;background:#8e2a2e;padding:.55vh 0 .45vh}
+.today .cal.hoy i{background:#c0392b}
+.today .cal b{display:block;font-family:Gloock,Georgia,serif;font-weight:400;font-size:5.2vh;line-height:1;color:#1a1a2e;margin-top:.7vh}
+.today .cal s{display:block;text-decoration:none;font-size:1.3vh;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8e2a2e;margin:.2vh 0 .8vh}
+.today .qx{min-width:0;flex:1;display:flex;flex-direction:column;justify-content:center}
+.today .ql{display:flex;align-items:center;gap:.8vh;font-size:1.3vh;font-weight:600;letter-spacing:.18em;color:#f3cf7a}
+.today .ql.now{color:#ff8a7a}
+.today .ql em{width:1.1vh;height:1.1vh;border-radius:50%;background:#ff5a4a;box-shadow:0 0 0 0 #ff5a4a88;animation:qlive 1.6s infinite}
+@keyframes qlive{70%{box-shadow:0 0 0 1.2vh #ff5a4a00}100%{box-shadow:0 0 0 0 #ff5a4a00}}
+.today .qt{font-family:Gloock,Georgia,serif;font-weight:400;font-size:3.1vh;line-height:1.08;color:#fff4dc;margin-top:.5vh;text-wrap:balance}
+.today .qs{font-size:1.6vh;font-weight:300;color:#d8dcec;margin-top:.3vh;line-height:1.3}
+.today .qbar{height:.55vh;border-radius:9px;background:#ffffff1f;margin-top:1.1vh;overflow:hidden}
+.today .qbar div{height:100%;border-radius:9px;background:linear-gradient(90deg,#d9922f,#ffe2a0);transition:width 1s linear}
+.today .qbar.on div{background:linear-gradient(90deg,#c0392b,#ff8a7a)}
+.today .qin{font-size:1.45vh;font-weight:400;color:#f3cf7a;margin-top:.6vh;font-variant-numeric:tabular-nums}
+.today .qf{display:flex;justify-content:space-between;align-items:center;margin-top:1.3vh;padding-top:1.1vh;border-top:1px solid #ffffff17}
+.today .qchip{font-size:1.4vh;font-weight:600;color:#0b1026;background:#efe8d2;border-radius:99px;padding:.5vh 1.3vh}
+.today .qf em{font-style:normal;font-size:1.6vh;font-weight:600;color:#f3cf7a}
+/* bienvenida: estilo pantalla de bloqueo */
+#intro .special{background:none!important;border:0!important;box-shadow:none!important;padding:.4vh 0!important;min-height:14vh}
+#intro .special .lk{animation:slin .6s ease}
+#intro .special .lk small{display:block;font-size:1.9vh;font-weight:400;letter-spacing:.04em;color:#efe8d2;text-transform:none;opacity:.92}
+#intro .special .lk small::first-letter{text-transform:uppercase}
+#intro .special .lk .big{font-family:Lexend,sans-serif;font-weight:300;font-size:7.8vh;line-height:1;letter-spacing:-.01em;margin:.3vh 0 .2vh;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff6dc,#f3cf7a 70%,#d9922f);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .4vh 1.4vh #0009)}
+#intro .special .lk .big u{text-decoration:none;font-size:.42em;font-weight:400;letter-spacing:.02em;margin-left:.1em;opacity:.85}
+#intro .special .lk b{font-family:Gloock,Georgia,serif;font-weight:400;font-size:2.5vh;color:#fff4dc;margin:0}
+#intro .special .lk.fin .big{font-family:Gloock,Georgia,serif;font-weight:400}
+#intro .special .sl small{font-size:1.5vh;letter-spacing:.22em;color:#f3cf7a}
+#intro .special .sl b{font-size:3.2vh;color:#fff4dc}
+#intro .special .sl .who{font-size:1.8vh;font-weight:300;color:#d8dcec}
+
+#intro .touch>small{display:none!important}
 </style>
 </head>
 <body>
@@ -1150,7 +1192,7 @@ const ATS=[["Banco Pichincha","10% de descuento en su app · del 20 nov al 13 di
 function attract(el){ const n=new Date(), slot=Math.floor(n.getTime()/10000), k=slot%4; if(k===0 || n>=new Date(2026,11,13,21,0)) return false;
   if(k===1){ const td=curDay(), m=n.getHours()*60+n.getMinutes(); let lab, x;
     if(td){ const ev=dayEvents(td), nw=ev.filter(e=>hm(e[0])<=m&&m<hm(e[0])+45), nx=ev.find(e=>hm(e[0])>m); x=nw.filter(e=>e[1]==="s").pop()||nw.pop(); lab=x?"AHORA EN LA VILLA":""; if(!x&&nx){ x=nx; lab="A CONTINUACIÓN · "+nx[0]; } if(!x&&td<13){ x=dayEvents(td+1)[0]; lab="MAÑANA · "+x[0]; } }
-    else { x=dayEvents(2)[0]; lab="MIÉRCOLES 2 DE DICIEMBRE · "+x[0]; }
+    else { x=dayEvents(2)[0]; lab="MIÉ 2 DIC · "+x[0]; }
     if(!x) return false; if(el.dataset.k!=="1"+x[2]){ el.dataset.k="1"+x[2]; el.innerHTML=`<div class="sl"><small>${lab}</small><b>${esc(x[2])}</b><div class="who">${esc(x[3])}</div></div>`; } return true; }
   if(k===2){ const it=ATS[Math.floor(slot/4)%ATS.length], a=CONFIG.auspiciantes.find(z=>z.nombre===it[0]), img=a?a.img:(it[0]==="Samsung"&&typeof VNL!=="undefined"?VNL.samsung:"");
     if(el.dataset.k!=="2"+it[0]){ el.dataset.k="2"+it[0]; el.innerHTML=`<div class="sl"><small>CON LA MAGIA DE</small><div class="asl">${img?`<img src="${img}" alt="">`:""}<p><b>${esc(it[0])}</b><span>${esc(it[1])}</span></p></div></div>`; } return true; }
@@ -1382,22 +1424,34 @@ document.addEventListener("contextmenu",e=>e.preventDefault());
   I.insertAdjacentHTML("beforeend",'<div class="stagebadge">Estás en <b>'+esc(CONFIG.ubicacionTotem)+'</b> · escríbenos en IG '+esc(CONFIG.instagram)+'</div>');
 })();
 // ===== tarjeta "¿Qué hago hoy?" =====
+const WD=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"], WD3=["DOM","LUN","MAR","MIÉ","JUE","VIE","SÁB"];
+function vnLeft(ms){ const s=Math.max(0,Math.round(ms/60000)), d=Math.floor(s/1440), hh=Math.floor(s%1440/60), mm=s%60;
+  return d>0?`en ${d} ${d>1?"días":"día"}${hh?" "+hh+" h":""}`:hh>0?`en ${hh} h${mm?" "+mm+" min":""}`:mm>0?`en ${mm} min`:"ya empieza"; }
+let qDay=2;
 function todayCard(){ const el=$("today"); if(!el) return; const n=new Date(), m=n.getHours()*60+n.getMinutes(), td=curDay();
-  const row=(lab,e,cls)=>`<div class="tr ${cls||""}"><i>${lab}</i><time>${e[0]}</time><p><b>${esc(e[2])}</b><span>${esc(e[3])}${e[1]==="t"?" · taller":""}</span></p></div>`;
-  const inMin=e=>{ const d=hm(e[0])-m; return d<=0?"AHORA":d<60?`EN ${d} MIN`:"DESPUÉS"; };
-  let pill, rows="", title="¿Qué hago hoy?";
-  if(!td){ const st=new Date(2026,11,2,16,0);
-    if(n<st){ const ev=dayEvents(2); title="Así se abre Villa Navidad"; pill="Mié 2 dic · abre 16:00"; rows=row("MIÉ 2",ev[0],"hl")+row("LUEGO",ev[1]); }
-    else { title="¡Gracias, Cuenca!"; pill="Edición 2026 cerrada"; rows=`<div class="tr"><p><b>Gracias por encender la Villa</b><span>¡Nos vemos la próxima Navidad!</span></p></div>`; } }
-  else { const [open,h]=abierto(n), ev=dayEvents(td);
-    if(open){ const nwL=ev.filter(e=>hm(e[0])<=m&&m<hm(e[0])+45), nw=nwL.filter(e=>e[1]==="s").pop()||nwL.pop(), up=ev.filter(e=>hm(e[0])>m);
-      pill=`Abierto hasta las ${h[1]}`;
-      if(nw) rows=row("AHORA",nw,"hl")+(up[0]?row(inMin(up[0]),up[0]):"");
-      else if(up[0]) rows=row(inMin(up[0]),up[0],"hl")+(up[1]?row("LUEGO",up[1]):"");
-      else rows=`<div class="tr"><p><b>Recorre la Villa</b><span>Casas de madera, Dulcería, Carpa del Circo y Sabores de la Villa</span></p></div>`; }
-    else if(m<hm(h[0])){ pill=`Hoy abre a las ${h[0]}`; rows=row("HOY",ev[0],"hl")+(ev[1]?row("LUEGO",ev[1]):""); }
-    else { const nd=td<13?dayEvents(td+1):[]; title=nd.length?"Mañana en la Villa":"¡Gracias, Cuenca!"; pill=nd.length?`Mañana abre ${CONFIG.horario[(n.getDay()+1)%7][0]}`:"Edición 2026 cerrada"; rows=nd.length?row("MAÑANA",nd[0],"hl")+(nd[1]?row("LUEGO",nd[1]):""):`<div class="tr"><p><b>Nos vemos la próxima Navidad</b></p></div>`; } }
-  const ck=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0"); el.innerHTML=`<div class="th"><b>${title}</b><span>${pill} · ${ck}</span></div>${rows}<div class="tf">Ver todo el programa <em>›</em></div>`; }
+  const at=(d,t)=>{ const [H,M]=t.split(":").map(Number); return new Date(2026,11,d,H,M); };
+  let day, x=null, mode="next", chip="", rest=0, end=false;
+  if(!td){ if(n<new Date(2026,11,2,16,0)){ day=2; const ev=dayEvents(2); x=ev[0]; rest=ev.length-1; const dd=Math.ceil((new Date(2026,11,2)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5); chip=dd<=1?"Abre mañana":`Abre en ${dd} días`; }
+    else { end=true; day=13; } }
+  else { const [open,hr]=abierto(n), ev=dayEvents(td); day=td;
+    const nwL=ev.filter(e=>hm(e[0])<=m&&m<hm(e[0])+45), nw=nwL.filter(e=>e[1]==="s").pop()||nwL.pop(), up=ev.filter(e=>hm(e[0])>m);
+    if(open||m<hm(hr[0])){ chip=open?`Abierto hasta las ${hr[1]}`:`Hoy abre a las ${hr[0]}`;
+      if(nw){ x=nw; mode="now"; rest=up.length; } else if(up[0]){ x=up[0]; rest=up.length-1; } else { mode="free"; } }
+    else if(td<13){ day=td+1; const ne=dayEvents(day); x=ne[0]; rest=ne.length-1; chip=`Mañana abre a las ${CONFIG.horario[(n.getDay()+1)%7][0]}`; }
+    else end=true; }
+  qDay=day; const dt=new Date(2026,11,day), isToday=day===td;
+  const cal=`<div class="cal${isToday?" hoy":""}"><i>${isToday?"HOY":WD3[dt.getDay()]}</i><b>${day}</b><s>dic</s></div>`;
+  let body;
+  if(end) body=`<div class="qx"><small class="ql">GRACIAS, CUENCA</small><b class="qt">Nos vemos la próxima Navidad</b><span class="qs">Edición 2026 · Villa Navidad</span></div>`;
+  else if(mode==="free") body=`<div class="qx"><small class="ql">TU NOCHE EN LA VILLA</small><b class="qt">Recorre la Villa</b><span class="qs">Casas de madera, Dulcería, Carpa del Circo y Sabores de la Villa</span></div>`;
+  else { const t=at(day,x[0]), diff=t-n;
+    const lab=mode==="now"?`<small class="ql now"><em></em>AHORA${x[1]==="t"?" EN LOS TALLERES":" EN LA VILLA"}</small>`:`<small class="ql">${isToday?"PRÓXIMO":WD[dt.getDay()].toUpperCase()} · ${x[0]}</small>`;
+    const pct=mode==="now"?Math.min(100,(m-hm(x[0]))/45*100):Math.max(4,Math.min(100,100-diff/(180*60000)*100));
+    const foot=mode==="now"?`Empezó a las ${x[0]}`:vnLeft(diff);
+    body=`<div class="qx">${lab}<b class="qt">${esc(x[2])}</b><span class="qs">${esc(x[3])}${x[1]==="t"?" · taller":""}</span><div class="qbar${mode==="now"?" on":""}"><div style="width:${pct.toFixed(1)}%"></div></div><span class="qin">${foot}</span></div>`; }
+  const ck=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");
+  el.innerHTML=`<div class="qh"><b>¿Qué hago hoy?</b><span>${ck}</span></div><div class="qb">${cal}${body}</div><div class="qf">${chip?`<span class="qchip">${chip}</span>`:"<span></span>"}<em>${rest>0?`+${rest} ${rest>1?"actividades":"actividad"} ${isToday?"hoy":"ese día"}`:"Ver programa"} ›</em></div>`; }
+document.addEventListener("click",e=>{ if(e.target.closest("#today")){ agDay=qDay; agCat="all"; try{drawAgenda();}catch(_){} } },true);
 todayCard(); setInterval(todayCard,1000);
 // ===== música: Jingle Bells (caja musical con cascabeles, Web Audio) =====
 const MUS=(function(){ let A=null, out, timer=null, t0=0, i=0, on=false;
@@ -1440,16 +1494,18 @@ const MUS=(function(){ let A=null, out, timer=null, t0=0, i=0, on=false;
 // ===== cuenta regresiva especial =====
 function lightAt(d){ return d===2?new Date(2026,11,2,19,0):new Date(2026,11,d,18,30); }
 function special(){ const n=new Date(), el=$("special"); if(attract(el)) return; el.dataset.k="0";
-  const p=x=>String(x).padStart(2,"0"), cd=(t,lab,sub)=>{ let s2=Math.max(0,Math.floor((t-n)/1000)); const d=Math.floor(s2/86400), h=Math.floor(s2%86400/3600), m=Math.floor(s2%3600/60), sc=s2%60;
-    el.innerHTML=`<small>${lab}</small><b>${sub}</b><div class="cd">${d>0?`<div>${d}<span>DÍAS</span></div>`:""}<div>${p(h)}<span>HORAS</span></div><div>${p(m)}<span>MIN</span></div><div>${p(sc)}<span>SEG</span></div></div>`; };
+  const p=x=>String(x).padStart(2,"0"), fd=d=>`${WD[d.getDay()]} ${d.getDate()} de diciembre`;
+  const lock=(top,big,cap,cls)=>{ el.innerHTML=`<div class="lk ${cls||""}"><small>${top}</small><div class="big">${big}</div><b>${cap}</b></div>`; };
+  const cd=t=>{ const s=Math.max(0,Math.floor((t-n)/1000)), d=Math.floor(s/86400), hh=Math.floor(s%86400/3600), mm=Math.floor(s%3600/60), sc=s%60;
+    return d>0?`${d}<u>d</u> ${p(hh)}<u>h</u> ${p(mm)}<u>m</u>`:`${p(hh)}:${p(mm)}<u>:${p(sc)}</u>`; };
   const td=curDay(), end=new Date(2026,11,13,21,0);
-  if(n>=end){ el.innerHTML=`<small>GRACIAS, CUENCA</small><b>Nos vemos la próxima Navidad</b>`; return; }
-  if(!td){ return cd(lightAt(2),"FALTA PARA","Gran encendido del árbol"); }
-  const D=CONFIG.agenda.find(x=>x.d===td), L=lightAt(td), [open,h]=abierto(n);
-  if(n<L) return cd(L,td===2?"FALTA PARA":"HOY · "+(D&&D.b?D.b.toUpperCase()+" · ":"")+"FALTA PARA",td===2?"Gran encendido del árbol":"El árbol se enciende a las 18:30");
-  if(open){ el.innerHTML=`<small>${D&&D.b?esc(D.b.toUpperCase())+" · ":""}EL GRAN ÁRBOL YA ESTÁ ENCENDIDO</small><b>${esc(D?D.s:"Bienvenidos a la Villa")}</b><div class="who">Abierto hoy hasta las ${h[1]}</div>`; return; }
-  if(td<13) return cd(lightAt(td+1),"MAÑANA · FALTA PARA","El árbol se enciende a las 18:30");
-  el.innerHTML=`<small>GRACIAS, CUENCA</small><b>Nos vemos la próxima Navidad</b>`; }
+  if(n>=end) return lock("Villa Navidad 2026","Gracias","Nos vemos la próxima Navidad","fin");
+  if(!td){ const L=lightAt(2); return lock(fd(L)+" · "+p(L.getHours())+":"+p(L.getMinutes()),cd(L),"para el gran encendido del árbol"); }
+  const D=CONFIG.agenda.find(x=>x.d===td), L=lightAt(td), [open,hr]=abierto(n);
+  if(n<L) return lock("hoy · "+fd(n),cd(L),td===2?"para el gran encendido del árbol":"para que se encienda el gran árbol");
+  if(open) return lock("hoy · "+fd(n)+(D&&D.b?" · "+esc(D.b):""),p(n.getHours())+":"+p(n.getMinutes()),esc(D?D.s:"Bienvenidos a la Villa"),"clk");
+  if(td<13){ const L2=lightAt(td+1); return lock("mañana · "+fd(L2),cd(L2),"para que se encienda el gran árbol"); }
+  lock("Villa Navidad 2026","Gracias","Nos vemos la próxima Navidad","fin"); }
 special(); setInterval(special,1000);
 
 // ===== carta a Papá Noel =====
