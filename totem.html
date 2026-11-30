@@ -903,6 +903,8 @@ html,body{touch-action:manipulation;overscroll-behavior:none}
 #home .tile .rp{position:absolute;border-radius:50%;background:#fff3d655;transform:scale(0);animation:trp .6s ease-out forwards;pointer-events:none}
 @keyframes trp{to{transform:scale(1);opacity:0}}
 @media (prefers-reduced-motion:reduce){#home .tile .ic,#home .tile .svgico,#home .tile::after{animation:none}}
+
+#musb.live{opacity:.75}
 </style>
 </head>
 <body>
@@ -1657,6 +1659,17 @@ function panel(){ const a = regs(), box = $("admbox");
 (function(){ document.querySelectorAll("#home .tile").forEach((t,k)=>t.style.setProperty("--k",k));
   document.addEventListener("pointerdown",e=>{ const t=e.target.closest("#home .tile"); if(!t) return; const r=t.getBoundingClientRect(), s=Math.max(r.width,r.height)*2.2, d=document.createElement("i");
     d.className="rp"; d.style.width=d.style.height=s+"px"; d.style.left=(e.clientX-r.left-s/2)+"px"; d.style.top=(e.clientY-r.top-s/2)+"px"; t.appendChild(d); setTimeout(()=>d.remove(),650); },true);
+})();
+</script><script>
+// v21 · la música se pausa sola durante los shows del escenario y vuelve al terminar
+(function(){ let auto=false;
+  function showNow(){ const td=curDay(); if(!td) return null; const n=new Date(), m=n.getHours()*60+n.getMinutes();
+    return dayEvents(td).find(e=>e[1]==="s"&&!/árbol/i.test(e[2])&&hm(e[0])<=m&&m<hm(e[0])+40)||null; }
+  setInterval(()=>{ try{ const s=showNow(), b=document.getElementById("musb");
+    if(s&&MUS.on){ MUS.stop(); auto=true; }
+    else if(!s&&auto){ auto=false; MUS.start(); }
+    if(b){ b.classList.toggle("live",!!s&&auto); if(s&&auto) b.querySelector("span").textContent="Show en vivo"; } }catch(e){} },5000);
+  document.addEventListener("click",e=>{ if(e.target.closest("#musb")) auto=false; },true);
 })();
 </script></body>
 </html>
