@@ -853,6 +853,56 @@ html,body{touch-action:manipulation;overscroll-behavior:none}
 #intro .special .sl .who{font-size:1.8vh;font-weight:300;color:#d8dcec}
 
 #intro .touch>small{display:none!important}
+
+/* v20 · más compacto, paleta Villa Navidad, auspiciante a todo el ancho, íconos vivos */
+:root{--vc:#efe8d2;--vw:#8e2a2e;--vo:#e8a86b;--vs:#8fa3b0;--vt:#c1745f}
+/* bienvenida: números más pequeños, estilo Villa */
+#intro .special{min-height:11vh!important}
+#intro .special .lk small{font-size:1.55vh!important;letter-spacing:.22em!important;text-transform:uppercase!important;color:var(--vo)!important;font-weight:600!important}
+#intro .special .lk .big{font-family:Gloock,Georgia,serif!important;font-weight:400!important;font-size:5.6vh!important;background:none!important;color:var(--vc)!important;-webkit-text-fill-color:var(--vc);margin:.6vh 0 .2vh!important;letter-spacing:.02em!important}
+#intro .special .lk .big u{font-family:Lexend,sans-serif;font-size:.36em!important;color:var(--vt);-webkit-text-fill-color:var(--vt);margin:0 .35em 0 .12em!important;letter-spacing:.1em;text-transform:uppercase}
+#intro .special .lk b{font-size:2vh!important;color:#e9dcc0!important;font-family:Lexend,sans-serif!important;font-weight:300!important;letter-spacing:.04em}
+/* ¿Qué hago hoy? compacto */
+.today{padding:1.1vh 1.6vh 1vh!important;border-radius:2vh!important;margin-top:1vh!important}
+.today .qh{margin-bottom:.8vh!important}
+.today .qh b{font-size:2.3vh!important;color:var(--vc)!important}
+.today .qh span{font-size:1.4vh!important;color:var(--vo)!important}
+.today .qb{gap:1.4vh!important}
+.today .cal{width:7.2vh!important;border-radius:1.3vh!important;background:var(--vc)!important}
+.today .cal i{font-size:1vh!important;padding:.4vh 0 .35vh!important;background:var(--vw)!important}
+.today .cal b{font-size:3.8vh!important;margin-top:.45vh!important;color:#2a1b14!important}
+.today .cal s{font-size:1vh!important;margin:.1vh 0 .55vh!important;color:var(--vw)!important}
+.today .ql{font-size:1.1vh!important;color:var(--vo)!important}
+.today .qt{font-size:2.3vh!important;margin-top:.3vh!important}
+.today .qs{font-size:1.35vh!important}
+.today .qbar{height:.4vh!important;margin-top:.7vh!important}
+.today .qbar div{background:linear-gradient(90deg,var(--vt),var(--vo))!important}
+.today .qin{font-size:1.25vh!important;margin-top:.4vh!important;color:var(--vo)!important}
+.today .qf{margin-top:.8vh!important;padding-top:.7vh!important}
+.today .qchip{font-size:1.2vh!important;padding:.35vh 1.1vh!important;background:var(--vc)!important;color:var(--vw)!important}
+.today .qf em{font-size:1.35vh!important;color:var(--vo)!important}
+/* auspiciante oficial a todo el ancho */
+#home .sponsor{width:100%!important;margin-top:1.2vh!important}
+#home .sponsor .frame{width:100%!important;padding:.45vh!important}
+#home .sponsor .card{aspect-ratio:8/2.7!important}
+#home .sponsor .cap{font-size:1.35vh!important}
+/* mapa más pequeño */
+#home .mapbtn{padding:.9vh 1.8vh!important;border-radius:1.8vh!important;margin-top:.4vh}
+#home .mapbtn b{font-size:2.2vh!important}
+#home .mapbtn span{font-size:1.35vh!important}
+#home .mapbtn span br{display:none}
+#home .mapbtn .mi,#home .mapbtn img{height:5.2vh!important}
+#home .mapbtn .go{width:4.4vh!important;height:4.4vh!important;font-size:2vh!important}
+/* íconos vivos */
+#home .tile{position:relative;overflow:hidden;transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .2s;border:1px solid #efe8d22e!important}
+#home .tile .ic,#home .tile .svgico{animation:tbob 3.6s ease-in-out infinite;animation-delay:calc(var(--k,0)*-.45s)}
+@keyframes tbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-.5vh) rotate(-3deg)}}
+#home .tile::after{content:"";position:absolute;top:-20%;bottom:-20%;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#fff3d633,transparent);transform:skewX(-18deg);animation:tshine 7s ease-in-out infinite;animation-delay:calc(var(--k,0)*.6s);pointer-events:none}
+@keyframes tshine{0%,78%{left:-60%}100%{left:130%}}
+#home .tile:active{transform:scale(.93)!important;box-shadow:0 0 0 .3vh var(--vo),0 0 3vh #e8a86b88}
+#home .tile .rp{position:absolute;border-radius:50%;background:#fff3d655;transform:scale(0);animation:trp .6s ease-out forwards;pointer-events:none}
+@keyframes trp{to{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){#home .tile .ic,#home .tile .svgico,#home .tile::after{animation:none}}
 </style>
 </head>
 <body>
@@ -1603,5 +1653,10 @@ function panel(){ const a = regs(), box = $("admbox");
   $("dlc").onclick=()=>{ const c=JSON.parse(localStorage.getItem("vn_cartas")||"[]"); const h=`<!DOCTYPE html><meta charset="utf-8"><title>Cartas a Papá Noel</title><body style="font-family:sans-serif;background:#0b1026;color:#f5ead8"><h1>Cartas a Papá Noel · ${c.length}</h1><div style="display:flex;flex-wrap:wrap;gap:12px">${c.map(x=>`<figure style="margin:0"><img src="${x.img}" width="220" style="border-radius:8px"><figcaption>${x.fecha}<br><b>${x.nombre||""}</b> ${x.deseo||""}</figcaption></figure>`).join("")}</div>`; dlf("cartas-papa-noel.html",new Blob([h],{type:"text/html"})); };
   $("clr").onclick = () => { if($("clr").dataset.c){ saveRegs([]); panel(); } else { $("clr").dataset.c = 1; $("clr").textContent = "Toca otra vez para confirmar"; } }; }
 </script>
-</body>
+<script>
+(function(){ document.querySelectorAll("#home .tile").forEach((t,k)=>t.style.setProperty("--k",k));
+  document.addEventListener("pointerdown",e=>{ const t=e.target.closest("#home .tile"); if(!t) return; const r=t.getBoundingClientRect(), s=Math.max(r.width,r.height)*2.2, d=document.createElement("i");
+    d.className="rp"; d.style.width=d.style.height=s+"px"; d.style.left=(e.clientX-r.left-s/2)+"px"; d.style.top=(e.clientY-r.top-s/2)+"px"; t.appendChild(d); setTimeout(()=>d.remove(),650); },true);
+})();
+</script></body>
 </html>
