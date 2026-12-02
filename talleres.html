@@ -305,6 +305,17 @@ body{font-family:Lexend,"Segoe UI",system-ui,sans-serif;color:var(--cr);display:
 .wbox div{font-size:calc(var(--u)*1.15)!important}.wbox b{font-size:calc(var(--u)*1.45)!important}
 .hfoot{padding-bottom:calc(var(--u)*1.2)!important}
 .hd{padding:calc(var(--u)*1.6) 0 calc(var(--u)*1)!important}
+
+/* v6 · pasos guiados */
+.steps{display:flex;align-items:center;gap:calc(var(--u)*.6);margin:0 0 calc(var(--u)*1.1)}
+.steps i{flex:1;height:1px;background:#efe8d233}
+.steps .st{display:flex;align-items:center;gap:calc(var(--u)*.6);font-size:calc(var(--u)*1.25);color:#9aa4c4;white-space:nowrap;transition:color .3s}
+.steps .st b{width:calc(var(--u)*2.3);height:calc(var(--u)*2.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*1.2);border:1px solid #9aa4c466;color:#9aa4c4;transition:all .3s}
+.steps .st.on{color:#fff4dc;font-weight:600}.steps .st.on b{background:var(--gd);border-color:var(--gd);color:#2a1305;box-shadow:0 0 0 calc(var(--u)*.5) #f3cf7a33;animation:stp 1.8s ease-in-out infinite}
+.steps .st.ok{color:var(--gd)}.steps .st.ok b{background:#3f8a5a;border-color:#3f8a5a;color:#fff;font-size:0}.steps .st.ok b::after{content:"✓";font-size:calc(var(--u)*1.3)}
+@keyframes stp{50%{box-shadow:0 0 0 calc(var(--u)*.9) #f3cf7a11}}
+.tl.pc:not(.past) .pr i{animation:rsv 2.8s ease-in-out infinite}
+@keyframes rsv{0%,85%,100%{transform:none}92%{transform:scale(1.08)}}
 </style>
 </head>
 <body>
@@ -337,6 +348,7 @@ body{font-family:Lexend,"Segoe UI",system-ui,sans-serif;color:var(--cr);display:
     <div class="t"><small>LA MAGIA SE HACE A MANO</small><b>Talleres de la Villa</b></div>
     <div class="clk"><b id="clk">--:--</b><span id="clkd"></span></div>
   </div>
+  <div class="steps" id="steps"><div class="st on" data-s="1"><b>1</b>Elige el día</div><i></i><div class="st" data-s="2"><b>2</b>Toca un taller</div><i></i><div class="st" data-s="3"><b>3</b>Reserva en 30 s</div></div>
   <div class="hero" id="hero"></div>
   <div class="sec"><small>ELIGE TU DÍA</small><span id="secinfo"></span></div>
   <div class="days" id="days"></div>
@@ -425,7 +437,8 @@ function tags(x){ const q=quedan(x); let h="";
   
   h+= q===null?'<em>Cupos tentativos</em>':q===0?'<em class="z">Cupos agotados</em>':`<em class="q">Quedan ${q} cupos</em>`; return h; }
 // ---- uso / registros ----
-const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??JSON.parse(localStorage.getItem(k+"_bk"))??d}catch(e){return d}},set:(k,v)=>{try{const s=JSON.stringify(v);localStorage.setItem(k,s);localStorage.setItem(k+"_bk",s)}catch(e){}}};
+try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){}
 const USO={inc(k,sub){ const u=LS.get("vnt_uso",{}), d=new Date(), dk=d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
   u[dk]=u[dk]||{toques:0,sesiones:0,horas:{},talleres:{},dias:{},mapa:0,ig:0}; const x=u[dk];
   if(k==="hora") x.horas[d.getHours()]=(x.horas[d.getHours()]||0)+1; else if(k==="taller") x.talleres[sub]=(x.talleres[sub]||0)+1; else if(k==="dia") x.dias[sub]=(x.dias[sub]||0)+1; else x[k]=(x[k]||0)+1;
@@ -491,12 +504,13 @@ function list(){ const n=new Date(), el=$("list");
     <div class="tm">${selCat==="all"?"":`<small>${WD3[dt.getDay()]} ${x.d}</small>`}${x.h}</div>
     <div class="tx"><b>${esc(x.nombre)}</b><span>con ${esc(x.quien)}${x.fam?" · <em class=\"fm\">en familia</em>":""}</span>${pill(x)}</div>
     <div class="pr"><small>PRECIO</small><b class="${x.precio==="Gratis"?"g":""}">${esc(x.precio)}</b><i>${st==="past"?"Terminó":st==="now"?"Ahora":q===0?"Agotado":"Reservar ›"}</i></div></div>`; }).join(""); }
-function drawHome(){ hero(); days(); cats(); list(); }
+function step(k){ document.querySelectorAll("#steps .st").forEach(s=>{ const n=+s.dataset.s; s.classList.toggle("ok",n<k); s.classList.toggle("on",n===k); }); }
+function drawHome(){ hero(); days(); cats(); list(); step(1); }
 // ---- MODAL ----
 function openMod(html){ $("sheet").innerHTML=`<div class="grab"></div><button class="x" data-close>×</button>`+html; $("mod").classList.add("on"); $("sheet").scrollTop=0; }
 function closeMod(){ $("mod").classList.remove("on"); }
 function code(x){ const c="ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let s=""; for(let i=0;i<4;i++) s+=c[Math.floor(Math.random()*c.length)]; return "VN"+p2(x.d)+"-"+s; }
-function reserva(id,tab){ const x=T.find(y=>y.id===id); if(!x) return; USO.inc("taller",x.nombre+" · "+x.d+" dic "+x.h);
+function reserva(id,tab){ const x=T.find(y=>y.id===id); if(!x) return; step(3); USO.inc("taller",x.nombre+" · "+x.d+" dic "+x.h);
   const dt=at(x.d,x.h), st=state(x), q=quedan(x), mode=CONFIG.registro;
   const head=`<div class="dt"><div class="ic" style="--c:${x.c}">${IC[x.ic]}</div><div><h2>${esc(x.nombre)}</h2><div class="meta">con <b>${esc(x.quien)}</b></div><div class="meta">${WD[dt.getDay()]} ${x.d} de diciembre · <b>${x.h}</b> · ${esc(x.lugar)}</div></div></div>
     <div class="plb" style="--p:${PL(x).c}"><div class="pi">${IC[PL(x).ic]}</div><div><b>${esc(x.lugar)}</b><span>${PL(x).nota}</span></div></div>
@@ -2910,7 +2924,7 @@ $("app").addEventListener("click",e=>{
   const f2=e.target.closest("[data-f2]"); if(f2) return finder(f2.dataset.f2,f2.dataset.a);
   if(e.target.closest("[data-finder]")) return finder();
   const t=e.target.closest("[data-t]"); if(t) return reserva(t.dataset.t);
-  const d=e.target.closest(".day"); if(d){ selDay=+d.dataset.d; selCat="all"; selPlace="all"; USO.inc("dia",d.dataset.d); days(); cats(); list(); return; }
+  const d=e.target.closest(".day"); if(d){ selDay=+d.dataset.d; selCat="all"; selPlace="all"; step(2); USO.inc("dia",d.dataset.d); days(); cats(); list(); return; }
   const pl=e.target.closest("[data-pl]"); if(pl){ selPlace=pl.dataset.pl; list(); return; }
   const c=e.target.closest(".cat"); if(c){ selCat=c.dataset.c; cats(); list(); return; }
   if(e.target.closest("#wmap")) return mapa();
