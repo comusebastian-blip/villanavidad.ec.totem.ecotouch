@@ -223,6 +223,7 @@ body{font-family:Lexend,"Segoe UI",system-ui,sans-serif;color:var(--cr);display:
 .pass .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*1);padding:calc(var(--u)*1) calc(var(--u)*1.8);border-top:1px dashed #2a1b1433;border-bottom:1px dashed #2a1b1433;margin:0 0}
 .pass small{display:block;font-size:calc(var(--u)*1);letter-spacing:.2em;color:#8a7866;font-weight:600}.pass .pg b,.pass .pc b{font-size:calc(var(--u)*1.9);font-weight:600}
 .pass .pc{display:flex;justify-content:space-between;padding:calc(var(--u)*1.2) calc(var(--u)*1.8)}.pass .cd b{font-family:ui-monospace,Consolas,monospace;letter-spacing:.1em;color:var(--wn)}
+.pass .pq{display:flex;gap:calc(var(--u)*1.4);align-items:center;padding:calc(var(--u)*1.2) calc(var(--u)*1.8) calc(var(--u)*1.6);background:#fff8ea}.pass .pq img{width:calc(var(--u)*11);height:calc(var(--u)*11);flex:none;border-radius:calc(var(--u)*.6)}.pass .pq b{display:block;font-family:Gloock,Georgia,serif;font-weight:400;font-size:calc(var(--u)*2.2);color:var(--wn);margin:calc(var(--u)*.2) 0}.pass .pq span{display:block;font-size:calc(var(--u)*1.25);line-height:1.4;color:#6b5a4a}
 .pass .pf{padding:calc(var(--u)*1) calc(var(--u)*1.8) calc(var(--u)*1.4);font-size:calc(var(--u)*1.25);color:#6b5a4a}
 .cf{position:absolute;top:-2u;width:calc(var(--u)*1);height:calc(var(--u)*1.6);border-radius:calc(var(--u)*.2);z-index:30;pointer-events:none;animation:cff 2.4s ease-in forwards}
 @keyframes cff{to{transform:translate(var(--dx),calc(var(--u)*105)) rotate(var(--r));opacity:.9}}
@@ -425,12 +426,12 @@ function reserva(id,tab){ const x=T.find(y=>y.id===id); if(!x) return; USO.inc("
     const d=new Date(), cd=code(x);
     R.push({id:x.id,codigo:cd,fecha:d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+" "+p2(d.getHours())+":"+p2(d.getMinutes()),taller:x.nombre,quien:x.quien,dia:x.d+" dic",hora:x.h,nombre:nm,celular:cel,personas:np,autoriza:"Sí"});
     LS.set("vnt_inscritos",R); confetti();
-    openMod(`<div class="done"><h2>¡Listo, ${esc(nm.split(" ")[0])}!</h2><p>Tómale una foto a tu pase ✨</p>
+    openMod(`<div class="done"><h2>¡Listo, ${esc(nm.split(" ")[0])}!</h2><p>Tómale una foto a tu pase ✨ y escanea el QR</p>
      <div class="pass" style="--c:${x.c}"><div class="pt"><img src="${A.logo}" alt=""><span>PASE DE TALLER</span></div>
       <div class="pb"><div class="ic">${IC[x.ic]}</div><div><b>${esc(x.nombre)}</b><span>con ${esc(x.quien)}</span></div></div>
       <div class="pg"><div><small>DÍA</small><b>${WD3[dt.getDay()]} ${x.d} DIC</b></div><div><small>HORA</small><b>${x.h}</b></div><div><small>PERSONAS</small><b>${np}</b></div></div>
       <div class="pc"><div><small>A NOMBRE DE</small><b>${esc(nm)}</b></div><div class="cd"><small>CÓDIGO</small><b>${cd}</b></div></div>
-      <div class="pf">Llega 10 min antes a Los Talleres · el equipo de la Villa confirma tu cupo</div></div>
+      <div class="pq"><img src="${A.qrig}" alt="QR Instagram Villa Navidad"><div><small>SÍGUENOS Y CONFIRMA</small><b>${IG}</b><span>Escanea con tu cámara para abrir el Instagram de Villa Navidad. Llega 10 min antes a Los Talleres.</span></div></div></div>
      <div style="margin-top:calc(var(--u)*2)"><button class="btn" data-close>Ver más talleres</button></div></div>`);
     setTimeout(()=>{ if($("mod").classList.contains("on")&&$("sheet").querySelector(".done")) closeMod(); },30000);
   };
