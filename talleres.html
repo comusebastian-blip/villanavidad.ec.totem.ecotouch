@@ -456,6 +456,10 @@ img.pimg{object-fit:cover;object-position:50% 55%;border-radius:50%;flex:none}
 .ctl{margin-top:calc(var(--u)*1.6);text-align:left;padding:calc(var(--u)*1.2) calc(var(--u)*1.4);border-radius:calc(var(--u)*1.6);background:#ffffff0c;border:1px solid #efe8d233}
 .ctl small{display:block;font-size:calc(var(--u)*1.05);letter-spacing:.22em;color:var(--or);font-weight:600;margin-bottom:calc(var(--u)*.6)}
 .ctl span{display:flex;justify-content:space-between;font-size:calc(var(--u)*1.5);padding:calc(var(--u)*.45) 0;border-top:1px solid #ffffff12;color:#e3e6f2}.ctl span b{font-weight:600;color:#fff4dc}
+.btn.wago{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1);width:100%;margin-top:calc(var(--u)*1.6);padding:calc(var(--u)*1.6);font-size:calc(var(--u)*2.1);color:#fff;background:linear-gradient(180deg,#2fd06a,#1fa855);text-decoration:none;box-shadow:0 calc(var(--u)*.6) calc(var(--u)*1.6) #0008}
+.btn.wago svg{width:calc(var(--u)*3);height:calc(var(--u)*3)}
+.wabig.ph img{display:none}
+.orwa{margin-top:calc(var(--u)*1.2);font-size:calc(var(--u)*1.35);color:#cfd5ea}.orwa a{color:#7fe0a5;font-weight:600}
 </style>
 </head>
 <body>
@@ -535,6 +539,8 @@ const WA_TALLER={
   "San Isidro":"",
   "La Taberna":""
 };
+const PHONE=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+const waBtn=(u,lab)=>`<a class="btn wago" href="${u}" target="_blank" rel="noopener" data-wa="1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>${lab}</a>`;
 const waURL=(txt,num)=>"https://wa.me/"+(num||WA)+"?text="+encodeURIComponent(txt);
 function waFor(x){ const n=String(WA_TALLER[x.quien]||"").replace(/\D/g,"");
   if(/^0?9\d{8}$/.test(n)){ const l=n.replace(/^0/,""); return {num:"593"+l, txt:"0"+l.slice(0,2)+" "+l.slice(2,5)+" "+l.slice(5), label:"RESERVA CON "+x.quien.toUpperCase(), who:esc(x.quien)+" gestiona tu cupo", own:true}; }
@@ -693,7 +699,7 @@ function reserva(id,tab){ const x=T.find(y=>y.id===id); if(!x) return; step(3); 
     <div class="plb" style="--p:${PL(x).c}"><div class="pi">${picon(PL(x))}</div><div><b>${esc(x.lugar)}</b><span>${PL(x).nota}</span></div><div class="pbig"><small>PRECIO</small><b>${esc(x.precio)}</b><span>${x.pnum>0?"por persona":""}</span></div></div>`;
   if(st==="past"){ openMod(head+`<div class="note">Este taller ya terminó. ¡Mira los próximos!</div><button class="btn" data-close style="width:100%;margin-top:calc(var(--u)*2)">Ver otros talleres</button>`); return; }
   if(tab==="pregunta"){ const msg=`Hola, tengo una consulta sobre el taller ${x.nombre} (${x.quien}) del ${WD[dt.getDay()]} ${x.d} dic a las ${x.h} en Villa Navidad.`;
-    const W=waFor(x); openMod(head+`<div class="wabig"><img src="${qrImg(waURL(msg,W.num))}" alt="QR WhatsApp"><div><small>${W.label}</small><b>${W.txt}</b><span>Escanea con la cámara de tu celular, se abre WhatsApp con tu pregunta lista. Solo toca <strong>Enviar</strong>.</span>${WA2_TXT?`<span class="alt">Número alterno: <strong>${WA2_TXT}</strong></span>`:""}</div></div>
+    const W=waFor(x); openMod(head+`${PHONE?waBtn(waURL(msg,W.num),"Preguntar por WhatsApp"):""}<div class="wabig${PHONE?" ph":""}"><img src="${qrImg(waURL(msg,W.num))}" alt="QR WhatsApp"><div><small>${W.label}</small><b>${W.txt}</b><span>Escanea con la cámara de tu celular, se abre WhatsApp con tu pregunta lista. Solo toca <strong>Enviar</strong>.</span>${WA2_TXT?`<span class="alt">Número alterno: <strong>${WA2_TXT}</strong></span>`:""}</div></div>
       <button class="btn" data-tab="form" data-id="${esc(x.id)}" style="width:100%;margin-top:calc(var(--u)*1.6)">Mejor quiero reservar mi cupo</button>`); $("sheet").dataset.id=id; return; }
   if(q===0){ openMod(head+`<div class="note">Los cupos de este taller se agotaron.</div><button class="btn ghost" data-tab="pregunta" style="width:100%;margin-top:calc(var(--u)*1.4)">Preguntar si se libera un cupo</button>`); $("sheet").dataset.id=id; return; }
   let np=1;
@@ -721,10 +727,10 @@ function reserva(id,tab){ const x=T.find(y=>y.id===id); if(!x) return; step(3); 
     LS.set("vnt_inscritos",R); confetti(); USO.inc("reservas");
     const cd=rec.codigo, msg=waReserva(x,nm,cel,np,cd), W=waFor(x); rec.destino=W.own?x.quien+" - "+W.txt:"Coordinadora - "+WA_TXT; LS.set("vnt_inscritos",R);
     openMod(`<div class="done"><div class="flow"><span class="ok">1 · Tus datos ✓</span><i></i><span class="on">2 · Envía por WhatsApp</span><i></i><span>3 · ${x.pnum>0?"Paga y listo":"¡Listo!"}</span></div>
-     <h2>Último paso, ${esc(nm.split(" ")[0])}</h2><p>Escanea con tu celular: se abre WhatsApp con tu reserva escrita.<br>Toca <b>Enviar</b> y ${W.own?"<b>"+esc(x.quien)+"</b>":"la <b>coordinadora de talleres</b>"} te responde ${x.pnum>0?"con los datos de pago":"para confirmar"}.</p>
-     <div class="wabig"><img src="${qrImg(waURL(msg,W.num))}" alt="QR WhatsApp reserva"><div><small>${W.label}</small><b>${W.txt}</b><span class="who">${W.who}${x.pnum>0?" y el pago":""}</span><span class="sum"><strong>${esc(x.nombre)}</strong><br>${WD3[dt.getDay()]} ${x.d} DIC · ${x.h} · ${esc(x.lugar)}<br>${np} ${np>1?"cupos":"cupo"} · <strong>${totalTxt(x,np)}</strong></span>${W.own?`<span class="alt">Dudas y pagos generales: coordinadora <strong>${WA_TXT}</strong> o caseta oficial</span>`:WA2_TXT?`<span class="alt">¿No responde? Alterno: <strong>${WA2_TXT}</strong></span>`:""}</div></div>
+     <h2>Último paso, ${esc(nm.split(" ")[0])}</h2><p>${PHONE?"Toca el botón verde: se abre WhatsApp con tu reserva escrita.":"Escanea con tu celular: se abre WhatsApp con tu reserva escrita."}<br>Toca <b>Enviar</b> y ${W.own?"<b>"+esc(x.quien)+"</b>":"la <b>coordinadora de talleres</b>"} te responde ${x.pnum>0?"con los datos de pago":"para confirmar"}.</p>
+     ${PHONE?waBtn(waURL(msg,W.num),"Enviar mi reserva por WhatsApp"):""}<div class="wabig${PHONE?" ph":""}"><img src="${qrImg(waURL(msg,W.num))}" alt="QR WhatsApp reserva"><div><small>${W.label}</small><b>${W.txt}</b><span class="who">${W.who}${x.pnum>0?" y el pago":""}</span><span class="sum"><strong>${esc(x.nombre)}</strong><br>${WD3[dt.getDay()]} ${x.d} DIC · ${x.h} · ${esc(x.lugar)}<br>${np} ${np>1?"cupos":"cupo"} · <strong>${totalTxt(x,np)}</strong></span>${W.own?`<span class="alt">Dudas y pagos generales: coordinadora <strong>${WA_TXT}</strong> o caseta oficial</span>`:WA2_TXT?`<span class="alt">¿No responde? Alterno: <strong>${WA2_TXT}</strong></span>`:""}</div></div>
      <div class="pass mini2" style="--c:${x.c}"><div class="pt"><img src="${A.logo}" alt=""><span>TU CÓDIGO</span><b>${cd}</b></div></div>
-     <p class="sm">Tómale foto a esta pantalla. Tu cupo queda confirmado cuando ${W.own?esc(x.quien):"la coordinadora"} te responda.<br>¿Prefieres en persona? Inscríbete también en la <b>caseta oficial de Villa Navidad</b>.</p>
+     ${PHONE?"":`<div class="orwa">¿Estás en tu celular? <a href="${waURL(msg,W.num)}" target="_blank" rel="noopener">Abrir WhatsApp aquí</a></div>`}<p class="sm">Tómale foto a esta pantalla. Tu cupo queda confirmado cuando ${W.own?esc(x.quien):"la coordinadora"} te responda.<br>¿Prefieres en persona? Inscríbete también en la <b>caseta oficial de Villa Navidad</b>.</p>
      <div style="margin-top:calc(var(--u)*1.4)"><button class="btn" data-close>Listo, ver más talleres</button></div></div>`);
     setTimeout(()=>{ if($("mod").classList.contains("on")&&$("sheet").querySelector(".done")) closeMod(); },60000);
   };
