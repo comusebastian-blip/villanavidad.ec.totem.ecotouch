@@ -363,6 +363,24 @@ body{font-family:Lexend,"Segoe UI",system-ui,sans-serif;color:var(--cr);display:
 .casf b{display:block;font-family:Gloock,Georgia,serif;font-weight:400;font-size:calc(var(--u)*2.1);color:#fff4dc;margin:calc(var(--u)*.2) 0 calc(var(--u)*.4)}
 .casf span{display:block;font-size:calc(var(--u)*1.35);line-height:1.4;color:#d8dcec}.casf strong{color:var(--gd);font-weight:600}
 .casf.sm{margin-top:calc(var(--u)*1.4)}.casf.sm img{width:calc(var(--u)*11);height:calc(var(--u)*8.2)}.casf.sm b{font-size:calc(var(--u)*1.6);font-family:Lexend,sans-serif;font-weight:600}
+
+/* v9 · programa completo */
+.cat.prog{background:var(--cr);color:var(--wn);border-color:var(--cr);font-weight:600}
+.prog{margin-top:calc(var(--u)*1.2);display:flex;flex-direction:column;gap:calc(var(--u)*1.4)}
+.pday{display:flex;gap:calc(var(--u)*1.4);align-items:flex-start}
+.pday.past{opacity:.45}
+.pday .tag{flex:none;width:calc(var(--u)*7);padding:calc(var(--u)*.6) 0;text-align:center;border-radius:calc(var(--u)*1);background:#7a1f26;color:#f6f0df;box-shadow:0 calc(var(--u)*.5) calc(var(--u)*1.2) #0007}
+.pday .tag.bl{background:#2f5a96}
+.pday .tag i{display:block;font-style:normal;font-size:calc(var(--u)*.9);letter-spacing:.14em;font-weight:600}
+.pday .tag b{display:block;font-family:Gloock,Georgia,serif;font-weight:400;font-size:calc(var(--u)*3.2);line-height:1.05}
+.prows{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*.5)}
+.prow{display:flex;align-items:center;gap:calc(var(--u)*1.1);padding:calc(var(--u)*.8) calc(var(--u)*1.1);border-radius:calc(var(--u)*1.1);background:#f3ecd9;color:#2a1b14;border-left:calc(var(--u)*.5) solid var(--p);cursor:pointer}
+.prow:active{transform:scale(.98)}
+.prow .h{font-family:Gloock,Georgia,serif;font-size:calc(var(--u)*2);color:var(--wn);min-width:calc(var(--u)*6)}
+.prow .n{flex:1;min-width:0}.prow .n b{display:block;font-size:calc(var(--u)*1.5);font-weight:600;line-height:1.2}
+.prow .n small{font-size:calc(var(--u)*1.15);color:#6b5a4a}.prow .n em{font-style:normal;color:var(--p);font-weight:600}
+.prow span:last-child{font-family:Gloock,Georgia,serif;font-size:calc(var(--u)*2.1);color:var(--wn);white-space:nowrap}
+.prow.past{opacity:.5}.prow.now{box-shadow:0 0 0 calc(var(--u)*.25) #ff5a4a}
 </style>
 </head>
 <body>
@@ -541,7 +559,7 @@ function days(){ const n=new Date(), td=curDay(n), el=$("days"); let h="";
   for(let d=2;d<=13;d++){ const c=T.filter(x=>x.d===d).length, dt=new Date(2026,11,d), past=td?d<td:(n>new Date(2026,11,13,23));
     h+=`<div class="day${d===selDay?" sel":""}${past?" past":""}${!c?" none":""}${d===td?" hoy":""}" data-d="${d}"><i>${d===td?"HOY":WD3[dt.getDay()]}</i><b>${d}</b><s>${"<em></em>".repeat(Math.min(c,4))}</s></div>`; }
   el.innerHTML=h; const s=el.querySelector(".sel"); if(s) s.scrollIntoView({inline:"center",block:"nearest"}); }
-function cats(){ $("cats").innerHTML='<button class="cat magic" data-finder="0">✨ ¿Cuál es para mí?</button>'+CATS.map(c=>`<button class="cat${c[0]===selCat?" sel":""}" data-c="${c[0]}">${c[2]?IC[c[2]]:""}${c[1]}</button>`).join(""); }
+function cats(){ $("cats").innerHTML='<button class="cat magic" data-finder="0">✨ ¿Cuál es para mí?</button><button class="cat prog" data-prog="1">📋 Programa completo</button>'+CATS.map(c=>`<button class="cat${c[0]===selCat?" sel":""}" data-c="${c[0]}">${c[2]?IC[c[2]]:""}${c[1]}</button>`).join(""); }
 function list(){ const n=new Date(), el=$("list");
   const f=x=>(selCat==="all"||(selCat==="familia"?x.fam:selCat==="gratis"?x.precio==="Gratis":x.k===selCat))&&(selPlace==="all"||x.lugar===selPlace);
   let L, title;
@@ -629,6 +647,11 @@ function finder(step,a1){ USO.inc("finder");
   openMod(`<div class="fd"><small>TUS TALLERES IDEALES</small><h2>${R.length?"Te van a encantar":"Mira todos los talleres"}</h2>
    <div class="rlist">${(R.length?R:up.slice(0,3)).map(x=>{const dt=at(x.d,x.h);return `<div class="tl" data-t="${esc(x.id)}" style="--c:${x.c}"><div class="ic">${IC[x.ic]}</div><div class="tx"><small>${state(x)==="now"?"AHORA":WD3[dt.getDay()]+" "+x.d+" · "+x.h}</small><b>${esc(x.nombre)}</b><span>con ${esc(x.quien)}</span></div><div class="go">Reservar ›</div></div>`;}).join("")}</div>
    <button class="btn ghost" data-finder="0" style="margin-top:calc(var(--u)*1.6)">Volver a empezar</button></div>`); }
+function programa(){ USO.inc("programa"); const n=new Date(); let h="";
+  for(let d=3;d<=13;d++){ const L=T.filter(x=>x.d===d); if(!L.length) continue; const dt=new Date(2026,11,d), past=L.every(x=>state(x,n)==="past");
+    h+=`<div class="pday${past?" past":""}"><div class="tag${d%2?"":" bl"}"><i>${WD[dt.getDay()].toUpperCase()}</i><b>${d}</b></div><div class="prows">${L.map(x=>{const st=state(x,n);return `<div class="prow ${st}" data-t="${esc(x.id)}" style="--p:${PL(x).c}"><span class="h">${x.h}</span><span class="n"><b>${esc(x.nombre)}</b><small>${esc(x.quien)} · <em>${esc(x.lugar)}</em></small></span><span class="$">${esc(x.precio)}</span></div>`}).join("")}</div></div>`; }
+  openMod(`<h2>Programa completo de talleres</h2><div class="meta">Del 3 al 13 de diciembre · ${T.length} talleres · toca uno para reservar</div><div class="sc3" style="margin-top:calc(var(--u)*.8)">Programa sujeto a cambios</div><div class="prog">${h}</div>
+   <div class="casf sm"><img src="${A.caseta}" alt=""><div><b>Reservas y pagos</b><span>Coordinadora de talleres · <strong>${WA_TXT}</strong> o en la <strong>caseta oficial</strong></span></div></div>`); }
 function mapa(){ USO.inc("mapa"); const byP={}; T.forEach(x=>{(byP[x.lugar]=byP[x.lugar]||[]).push(x)});
   openMod(`<h2>📍 ¿Dónde es cada taller?</h2><div class="meta">La mayoría son <b>aquí mismo, en la Carpa grande</b>. Fíjate en el color del lugar en cada tarjeta.</div>
   <div class="plist">${Object.entries(byP).map(([p,L])=>{const P=PLACES[p]||PLACES["Carpa grande"];return `<div class="plb" style="--p:${P.c}"><div class="pi">${IC[P.ic]}</div><div><b>${esc(p)} <u>${L.length} ${L.length>1?"talleres":"taller"}</u></b><span>${P.nota}</span><span class="ex">${[...new Set(L.map(x=>x.nombre))].slice(0,3).map(esc).join(" · ")}</span></div></div>`}).join("")}</div>
@@ -2987,6 +3010,7 @@ $("app").addEventListener("click",e=>{
   const f1=e.target.closest("[data-f1]"); if(f1) return finder(1,f1.dataset.f1);
   const f2=e.target.closest("[data-f2]"); if(f2) return finder(f2.dataset.f2,f2.dataset.a);
   if(e.target.closest("[data-finder]")) return finder();
+  if(e.target.closest("[data-prog]")) return programa();
   const t=e.target.closest("[data-t]"); if(t) return reserva(t.dataset.t);
   const d=e.target.closest(".day"); if(d){ selDay=+d.dataset.d; selCat="all"; selPlace="all"; step(2); USO.inc("dia",d.dataset.d); days(); cats(); list(); return; }
   const pl=e.target.closest("[data-pl]"); if(pl){ selPlace=pl.dataset.pl; list(); return; }
