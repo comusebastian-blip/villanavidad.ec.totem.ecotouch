@@ -467,6 +467,7 @@ img.pimg{object-fit:cover;object-position:50% 55%;border-radius:50%;flex:none}
 .promo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .promo .ptap{position:absolute;left:50%;bottom:calc(var(--u)*4);transform:translateX(-50%);display:flex;align-items:center;gap:calc(var(--u)*.9);padding:calc(var(--u)*1) calc(var(--u)*2.2) calc(var(--u)*1) calc(var(--u)*1.6);border-radius:99px;background:#0f1a45d9;border:1px solid #f3cf7a99;color:var(--gd);font-weight:600;font-size:calc(var(--u)*1.8);white-space:nowrap;backdrop-filter:blur(calc(var(--u)*.6));animation:tb 1.8s ease-in-out infinite}
 .promo .ptap span{width:calc(var(--u)*1.1);height:calc(var(--u)*1.1);border-radius:50%;background:#ffd36a;box-shadow:0 0 calc(var(--u)*1) #ffd36a}
+.cat.vid{background:#f2357a;border-color:#f2357a;color:#fff;font-weight:600}
 </style>
 </head>
 <body>
@@ -672,7 +673,7 @@ function days(){ const n=new Date(), td=curDay(n), el=$("days"); let h="";
   for(let d=2;d<=13;d++){ const c=T.filter(x=>x.d===d).length, dt=new Date(2026,11,d), past=td?d<td:(n>new Date(2026,11,13,23));
     h+=`<div class="day${d===selDay?" sel":""}${past?" past":""}${!c?" none":""}${d===td?" hoy":""}" data-d="${d}"><i>${d===td?"HOY":WD3[dt.getDay()]}</i><b>${d}</b><s>${"<em></em>".repeat(Math.min(c,4))}</s></div>`; }
   el.innerHTML=h; const s=el.querySelector(".sel"); if(s) s.scrollIntoView({inline:"center",block:"nearest"}); }
-function cats(){ $("cats").innerHTML='<button class="cat magic" data-finder="0">✨ ¿Cuál es para mí?</button><button class="cat prog" data-prog="1">📋 Programa completo</button>'+CATS.map(c=>`<button class="cat${c[0]===selCat?" sel":""}" data-c="${c[0]}">${c[2]?IC[c[2]]:""}${c[1]}</button>`).join(""); }
+function cats(){ $("cats").innerHTML='<button class="cat magic" data-finder="0">✨ ¿Cuál es para mí?</button><button class="cat prog" data-prog="1">📋 Programa</button><button class="cat vid" data-vid="1">▶ Video Avant</button>'+CATS.map(c=>`<button class="cat${c[0]===selCat?" sel":""}" data-c="${c[0]}">${c[2]?IC[c[2]]:""}${c[1]}</button>`).join(""); }
 function list(){ const n=new Date(), el=$("list");
   const f=x=>(selCat==="all"||(selCat==="familia"?x.fam:selCat==="gratis"?x.precio==="Gratis":x.k===selCat))&&(selPlace==="all"||x.lugar===selPlace);
   let L, title;
@@ -3128,6 +3129,7 @@ $("app").addEventListener("click",e=>{
   const f2=e.target.closest("[data-f2]"); if(f2) return finder(f2.dataset.f2,f2.dataset.a);
   if(e.target.closest("[data-finder]")) return finder();
   if(e.target.closest("[data-prog]")) return programa();
+  if(e.target.closest("[data-vid]")){ pIdx=0; USO.inc("video_manual"); return promoStart(); }
   const t=e.target.closest("[data-t]"); if(t) return reserva(t.dataset.t);
   const d=e.target.closest(".day"); if(d){ selDay=+d.dataset.d; selCat="all"; selPlace="all"; step(2); USO.inc("dia",d.dataset.d); days(); cats(); list(); return; }
   const pl=e.target.closest("[data-pl]"); if(pl){ selPlace=pl.dataset.pl; list(); return; }
