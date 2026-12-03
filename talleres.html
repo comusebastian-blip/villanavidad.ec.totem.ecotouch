@@ -496,6 +496,7 @@ img.pimg{object-fit:cover;object-position:50% 55%;border-radius:50%;flex:none}
 .tfoto figure img{display:block;width:100%;height:calc(var(--u)*17);object-fit:cover;object-position:50% 30%}
 .tfoto figcaption{font-size:calc(var(--u)*1.05);color:#2a1b14;text-align:center;padding:calc(var(--u)*.4) 0;font-weight:600}
 .tfoto>img{height:calc(var(--u)*26)}
+.tfoto>img{height:calc(var(--u)*34)!important;object-position:50% 28%}
 </style>
 
 </head>
@@ -585,7 +586,7 @@ const WA_TALLER={
 };
 const PHONE=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 const waBtn=(u,lab)=>`<a class="btn wago" href="${u}" target="_blank" rel="noopener" data-wa="1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>${lab}</a>`;
-const FOTOS={"MAD Escuela de Arte":A.mad}, OBRAS={"MAD Escuela de Arte":A.obra}; /* foto referencial por tallerista */
+const FOTOS={"MAD Escuela de Arte":A.obra}, OBRAS={}; /* foto referencial por tallerista */
 const SANTA={2:[["18:00","21:00"]],3:[["18:00","21:00"]],4:[["16:00","19:00"]],5:[["12:00","14:00"],["16:30","18:30"]],6:[["18:00","20:00"]],7:[["18:00","21:00"]],
   8:[["16:00","19:00"]],9:[["17:00","20:00"]],10:[["18:00","21:00"]],11:[["16:00","19:00"]],12:[["12:00","14:00"],["16:30","18:30"]],13:[["18:00","20:00"]]};
 function santaNow(n=new Date()){ const d=curDay(n), m=n.getHours()*60+n.getMinutes();
@@ -759,7 +760,7 @@ function reserva(id,tab){ const x=T.find(y=>y.id===id); if(!x) return; step(3); 
   const dt=at(x.d,x.h), st=state(x), q=quedan(x), max=q?Math.min(6,q):6;
   const head=`<div class="dt"><div class="ic" style="--c:${x.c}">${IC[x.ic]}</div><div><h2>${esc(x.nombre)}</h2><div class="meta">con <b>${esc(x.quien)}</b></div><div class="meta">${WD[dt.getDay()]} ${x.d} de diciembre · <b>${x.hs}</b></div></div></div>
     <div class="plb" style="--p:${PL(x).c}"><div class="pi">${picon(PL(x))}</div><div><b>${esc(x.lugar)}</b><span>${PL(x).nota}</span></div><div class="pbig"><small>PRECIO</small><b>${esc(x.precio)}</b><span>${x.pnum>0?"por persona":""}</span></div></div>
-    ${FOTOS[x.quien]?`<div class="tfoto"><img src="${FOTOS[x.quien]}" alt="Taller de ${esc(x.quien)} en Villa Navidad"><span>Así se vive el taller de ${esc(x.quien)} en la Villa</span>${OBRAS[x.quien]?`<figure><img src="${OBRAS[x.quien]}" alt="Obra hecha en el taller"><figcaption>Hecho en la Villa</figcaption></figure>`:""}</div>`:""}`;
+    ${FOTOS[x.quien]?`<div class="tfoto"><img src="${FOTOS[x.quien]}" alt="Taller de ${esc(x.quien)} en Villa Navidad"><span>Hecho en el taller de ${esc(x.quien)} · Villa Navidad</span>${OBRAS[x.quien]?`<figure><img src="${OBRAS[x.quien]}" alt="Obra hecha en el taller"><figcaption>Hecho en la Villa</figcaption></figure>`:""}</div>`:""}`;
   if(st==="past"){ openMod(head+`<div class="note">Este taller ya terminó. ¡Mira los próximos!</div><button class="btn" data-close style="width:100%;margin-top:calc(var(--u)*2)">Ver otros talleres</button>`); return; }
   if(tab==="pregunta"){ const msg=`Hola, tengo una consulta sobre el taller ${x.nombre} (${x.quien}) del ${WD[dt.getDay()]} ${x.d} dic a las ${x.hs} en Villa Navidad.`;
     const W=waFor(x); openMod(head+`${PHONE?waBtn(waURL(msg,W.num),"Preguntar por WhatsApp"):""}<div class="wabig${PHONE?" ph":""}"><img src="${qrImg(waURL(msg,W.num))}" alt="QR WhatsApp"><div><small>${W.label}</small><b>${W.txt}</b><span>Escanea con la cámara de tu celular, se abre WhatsApp con tu pregunta lista. Solo toca <strong>Enviar</strong>.</span>${WA2_TXT?`<span class="alt">Número alterno: <strong>${WA2_TXT}</strong></span>`:""}</div></div>
