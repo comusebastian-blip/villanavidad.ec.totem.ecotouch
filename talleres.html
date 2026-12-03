@@ -468,6 +468,7 @@ img.pimg{object-fit:cover;object-position:50% 55%;border-radius:50%;flex:none}
 .promo .ptap{position:absolute;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(var(--u)*4);display:flex;align-items:center;gap:calc(var(--u)*.9);padding:calc(var(--u)*1) calc(var(--u)*2.2) calc(var(--u)*1) calc(var(--u)*1.6);border-radius:99px;background:#0f1a45d9;border:1px solid #f3cf7a99;color:var(--gd);font-weight:600;font-size:calc(var(--u)*1.8);white-space:nowrap;backdrop-filter:blur(calc(var(--u)*.6));animation:tb 1.8s ease-in-out infinite}
 .promo .ptap span{width:calc(var(--u)*1.1);height:calc(var(--u)*1.1);border-radius:50%;background:#ffd36a;box-shadow:0 0 calc(var(--u)*1) #ffd36a}
 .cat.vid{background:#f2357a;border-color:#f2357a;color:#fff;font-weight:600}
+.ctl span b i{font-style:normal;font-weight:400;color:#aab3d0;font-size:.9em}
 </style>
 </head>
 <body>
@@ -545,19 +546,20 @@ const COORD="Coordinadora de talleres"; /* si quieren, poner su nombre: "Lore ·
    Funciona con WhatsApp normal y WhatsApp Business.                                   */
 const WA_TALLER={
   "MAD Escuela de Arte":"",
-  "Frágola":"",
-  "Martha Burbano":"",
-  "Nori":"",
+  "Frágola":"0998784254",
+  "Martha Burbano":"0998294657",
+  "Nori":"0958790935",
   "Artesa":"",
-  "Kid Cut":"",
+  "Kid Cut":"0996148860",
   "San Isidro":"",
-  "La Taberna":""
+  "La Taberna":"0983846164"
 };
 const PHONE=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 const waBtn=(u,lab)=>`<a class="btn wago" href="${u}" target="_blank" rel="noopener" data-wa="1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>${lab}</a>`;
+const ENCARGADO={"Kid Cut":"María Paz Sánchez","Frágola":"Priscila","La Taberna":"Diego Fernández","Martha Burbano":"Martha Burbano","Nori":"Martín Rodas"};
 const waURL=(txt,num)=>"https://wa.me/"+(num||WA)+"?text="+encodeURIComponent(txt);
 function waFor(x){ const n=String(WA_TALLER[x.quien]||"").replace(/\D/g,"");
-  if(/^0?9\d{8}$/.test(n)){ const l=n.replace(/^0/,""); return {num:"593"+l, txt:"0"+l.slice(0,2)+" "+l.slice(2,5)+" "+l.slice(5), label:"RESERVA CON "+x.quien.toUpperCase(), who:esc(x.quien)+" gestiona tu cupo", own:true}; }
+  if(/^0?9\d{8}$/.test(n)){ const l=n.replace(/^0/,""); return {num:"593"+l, txt:"0"+l.slice(0,2)+" "+l.slice(2,5)+" "+l.slice(5), label:"RESERVA CON "+x.quien.toUpperCase(), who:(ENCARGADO[x.quien]&&ENCARGADO[x.quien]!==x.quien?esc(ENCARGADO[x.quien])+" ("+esc(x.quien)+")":esc(x.quien))+" gestiona tu cupo", enc:ENCARGADO[x.quien]||x.quien, own:true}; }
   return {num:WA, txt:WA_TXT, label:COORD.toUpperCase(), who:"Ella gestiona tu cupo", own:false}; }
 function qrImg(txt){ try{ qrcode.stringToBytes=qrcode.stringToBytesFuncs["UTF-8"]; const q=qrcode(0,"L"); q.addData(txt,"Byte"); q.make(); return q.createDataURL(6,2); }catch(e){ return A.qrig; } }
 const $=id=>document.getElementById(id);
@@ -739,12 +741,12 @@ function reserva(id,tab){ const x=T.find(y=>y.id===id); if(!x) return; step(3); 
     if(rec){ rec.personas=np; rec.nombre=nm; }
     else { rec={id:x.id,codigo:code(x),fecha:d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+" "+p2(d.getHours())+":"+p2(d.getMinutes()),taller:x.nombre,quien:x.quien,lugar:x.lugar,dia:x.d+" dic",hora:x.h,nombre:nm,celular:cel,personas:np,autoriza:"Sí"}; R.push(rec); }
     LS.set("vnt_inscritos",R); confetti(); USO.inc("reservas");
-    const cd=rec.codigo, msg=waReserva(x,nm,cel,np,cd), W=waFor(x); rec.destino=W.own?x.quien+" - "+W.txt:"Coordinadora - "+WA_TXT; LS.set("vnt_inscritos",R);
+    const cd=rec.codigo, msg=waReserva(x,nm,cel,np,cd), W=waFor(x); rec.destino=W.own?x.quien+" ("+W.enc+") - "+W.txt:"Coordinadora - "+WA_TXT; LS.set("vnt_inscritos",R);
     openMod(`<div class="done"><div class="flow"><span class="ok">1 · Tus datos ✓</span><i></i><span class="on">2 · Envía por WhatsApp</span><i></i><span>3 · ${x.pnum>0?"Paga y listo":"¡Listo!"}</span></div>
-     <h2>Último paso, ${esc(nm.split(" ")[0])}</h2><p>${PHONE?"Toca el botón verde: se abre WhatsApp con tu reserva escrita.":"Escanea con tu celular: se abre WhatsApp con tu reserva escrita."}<br>Toca <b>Enviar</b> y ${W.own?"<b>"+esc(x.quien)+"</b>":"la <b>coordinadora de talleres</b>"} te responde ${x.pnum>0?"con los datos de pago":"para confirmar"}.</p>
+     <h2>Último paso, ${esc(nm.split(" ")[0])}</h2><p>${PHONE?"Toca el botón verde: se abre WhatsApp con tu reserva escrita.":"Escanea con tu celular: se abre WhatsApp con tu reserva escrita."}<br>Toca <b>Enviar</b> y ${W.own?"<b>"+esc(W.enc)+"</b>":"la <b>coordinadora de talleres</b>"} te responde ${x.pnum>0?"con los datos de pago":"para confirmar"}.</p>
      ${PHONE?waBtn(waURL(msg,W.num),"Enviar mi reserva por WhatsApp"):""}<div class="wabig${PHONE?" ph":""}"><img src="${qrImg(waURL(msg,W.num))}" alt="QR WhatsApp reserva"><div><small>${W.label}</small><b>${W.txt}</b><span class="who">${W.who}${x.pnum>0?" y el pago":""}</span><span class="sum"><strong>${esc(x.nombre)}</strong><br>${WD3[dt.getDay()]} ${x.d} DIC · ${x.h} · ${esc(x.lugar)}<br>${np} ${np>1?"cupos":"cupo"} · <strong>${totalTxt(x,np)}</strong></span>${W.own?`<span class="alt">Dudas y pagos generales: coordinadora <strong>${WA_TXT}</strong> o caseta oficial</span>`:WA2_TXT?`<span class="alt">¿No responde? Alterno: <strong>${WA2_TXT}</strong></span>`:""}</div></div>
      <div class="pass mini2" style="--c:${x.c}"><div class="pt"><img src="${A.logo}" alt=""><span>TU CÓDIGO</span><b>${cd}</b></div></div>
-     ${PHONE?"":`<div class="orwa">¿Estás en tu celular? <a href="${waURL(msg,W.num)}" target="_blank" rel="noopener">Abrir WhatsApp aquí</a></div>`}<p class="sm">Tómale foto a esta pantalla. Tu cupo queda confirmado cuando ${W.own?esc(x.quien):"la coordinadora"} te responda.<br>¿Prefieres en persona? Inscríbete también en la <b>caseta oficial de Villa Navidad</b>.</p>
+     ${PHONE?"":`<div class="orwa">¿Estás en tu celular? <a href="${waURL(msg,W.num)}" target="_blank" rel="noopener">Abrir WhatsApp aquí</a></div>`}<p class="sm">Tómale foto a esta pantalla. Tu cupo queda confirmado cuando ${W.own?esc(W.enc):"la coordinadora"} te responda.<br>¿Prefieres en persona? Inscríbete también en la <b>caseta oficial de Villa Navidad</b>.</p>
      <div style="margin-top:calc(var(--u)*1.4)"><button class="btn" data-close>Listo, ver más talleres</button></div></div>`);
     setTimeout(()=>{ if($("mod").classList.contains("on")&&$("sheet").querySelector(".done")) closeMod(); },60000);
   };
@@ -776,7 +778,7 @@ function mapa(){ USO.inc("mapa"); const byP={}; T.forEach(x=>{(byP[x.lugar]=byP[
   <div class="mapbig"><img src="${A.map}" alt="Mapa de Villa Navidad"></div>`); }
 function igMod(){ USO.inc("ig"); openMod(`<div class="done"><h2>Reservas y pagos</h2><p>La <b>coordinadora de talleres</b> es el contacto principal de Villa Navidad para cupos y pagos.</p>
   <div class="wabig"><img src="${qrImg(waURL("Hola, quiero información sobre los talleres de Villa Navidad."))}" alt="QR WhatsApp"><div><small>${COORD.toUpperCase()}</small><b>${WA_TXT}</b><span>Escanea con tu celular y escríbele por WhatsApp.</span></div></div>
-  ${Object.entries(WA_TALLER).filter(([k,v])=>String(v).replace(/\D/g,"").length>=9).length?`<div class="ctl"><small>RESERVA DIRECTA CON CADA TALLER</small>${Object.entries(WA_TALLER).filter(([k,v])=>String(v).replace(/\D/g,"").length>=9).map(([k,v])=>`<span><b>${esc(k)}</b>${esc(v)}</span>`).join("")}</div>`:""}<div class="casf"><img src="${A.caseta}" alt="Caseta oficial de Villa Navidad"><div><small>EN PERSONA</small><b>Caseta oficial de Villa Navidad</b><span>Busca la casita de madera con el letrero rojo “Villa Navidad”. Ahí también te inscriben.</span></div></div>
+  ${Object.entries(WA_TALLER).filter(([k,v])=>String(v).replace(/\D/g,"").length>=9).length?`<div class="ctl"><small>RESERVA DIRECTA CON CADA TALLER</small>${Object.entries(WA_TALLER).filter(([k,v])=>String(v).replace(/\D/g,"").length>=9).map(([k,v])=>`<span><b>${esc(k)}${ENCARGADO[k]&&ENCARGADO[k]!==k?` <i>· ${esc(ENCARGADO[k])}</i>`:""}</b>${esc(v)}</span>`).join("")}</div>`:""}<div class="casf"><img src="${A.caseta}" alt="Caseta oficial de Villa Navidad"><div><small>EN PERSONA</small><b>Caseta oficial de Villa Navidad</b><span>Busca la casita de madera con el letrero rojo “Villa Navidad”. Ahí también te inscriben.</span></div></div>
   <p class="sm">Síguenos en <b>${IG}</b></p></div>`); }
 // ---- ADMIN ----
 let lt=0,lc=0;
