@@ -500,6 +500,8 @@ img.pimg{object-fit:cover;object-position:50% 55%;border-radius:50%;flex:none}
 .santa img.sh{width:calc(var(--u)*5);height:calc(var(--u)*5);border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 calc(var(--u)*.25) #f3cf7a,0 calc(var(--u)*.4) calc(var(--u)*1) #0008}
 .sphoto{margin:-.6u 0 calc(var(--u)*1.4);border-radius:calc(var(--u)*1.8);overflow:hidden;box-shadow:0 calc(var(--u)*.8) calc(var(--u)*2) #000a;border:1px solid #f3cf7a66}
 .sphoto img{display:block;width:100%;height:calc(var(--u)*30);object-fit:cover;object-position:50% 25%}
+.lock .lsrow{display:flex;align-items:center;gap:calc(var(--u)*2);text-align:left}.lock .lstx{display:flex;flex-direction:column;align-items:flex-start}.lock .lstx .big.sm{font-size:calc(var(--u)*3.8)}
+.lock .lsanta{width:calc(var(--u)*11);height:calc(var(--u)*11);flex:none;border-radius:50%;object-fit:cover;box-shadow:0 0 0 calc(var(--u)*.35) #f3cf7a,0 0 calc(var(--u)*2.4) #f3cf7a88,0 calc(var(--u)*.6) calc(var(--u)*1.4) #000a}
 </style>
 
 </head>
@@ -687,14 +689,15 @@ function lock(){ const n=new Date(), x=nextT(n), el=$("lock");
   const cd=t=>{ const s=Math.max(0,Math.floor((t-n)/1000)), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), sc=s%60;
     return d>0?`${d}<u>d</u> ${p2(h)}<u>h</u> ${p2(m)}<u>m</u>`:`${p2(h)}:${p2(m)}<u>:${p2(sc)}</u>`; };
   if(!x){ el.innerHTML=`<small>VILLA NAVIDAD 2026</small><div class="big">Gracias</div><b>Nos vemos la próxima Navidad</b>`; return; }
-  const dt=at(x.d,x.h), st=state(x,n), hoy=curDay(n)===x.d, slot=Math.floor(Date.now()/7000)%4;
+  const dt=at(x.d,x.h), st=state(x,n), hoy=curDay(n)===x.d; let slot=Math.floor(Date.now()/7000)%4;
   const sk=k=>{ if(el.dataset.k!==k){ el.dataset.k=k; el.style.animation="none"; void el.offsetWidth; el.style.animation=""; } };
   if(slot===1){ const dd=x.d, L=T.filter(y=>y.d===dd&&state(y,n)!=="past"), ps=L.filter(y=>y.pnum>0).map(y=>y.pnum), rv=reservasHoy();
     sk("s1"+dd); el.innerHTML=`<small>${hoy?"HOY":WD[new Date(2026,11,dd).getDay()].toUpperCase()+" "+dd+" DIC"} EN LA VILLA</small><div class="big">${L.length}<u>${L.length>1?"talleres":"taller"}</u></div>
       <div class="mini">${L.slice(0,2).map(y=>`<span><b>${y.hs}</b> ${esc(y.nombre)}</span>`).join("")}</div><span class="lp">${rv?`🔥 ${rv} ${rv>1?"personas ya reservaron":"persona ya reservó"} hoy`:(L.length>2?`y ${L.length-2} más · `:"")+(ps.length?`desde $${Math.min(...ps)}`:"")}</span>`; return; }
+  if(slot===2&&santaNow()&&santaNow().st==="on") slot=3;
   if(slot===2){ const g=T.find(y=>y.precio==="Gratis"&&state(y,n)!=="past");
     if(g){ const gd=at(g.d,g.h); sk("s2"+g.id); el.innerHTML=`<small>SIN COSTO · ${curDay(n)===g.d?"HOY":WD[gd.getDay()].toUpperCase()+" "+g.d+" DIC"} · ${g.hs}</small><div class="big">Gratis</div><b><strong>${esc(g.nombre)}</strong> · ${esc(g.quien)}</b><span class="lp">📍 ${esc(g.lugar)}</span>`; return; } }
-  if(slot===3&&santaNow()){ const s=santaNow(), dt=new Date(2026,11,s.d); sk("s3s"+s.st); el.innerHTML=`<small>${s.st==="on"?"🎅 PAPÁ NOEL ESTÁ AHORA EN LA VILLA":"🎅 SANTA TE ESPERA"}</small><div class="big sm">${s.st==="on"?"¡Ven a verlo!":(s.st==="today"?"Hoy ":WD3[dt.getDay()]+" "+s.d+" · ")+s.r[0]}</div><b>${s.st==="on"?"Hasta las "+s.r[1]:"De "+s.r[0]+" a "+s.r[1]}</b><span class="lp">📍 Casa de Papá Noel</span>`; return; }
+  if(slot===3&&santaNow()){ const s=santaNow(), dt=new Date(2026,11,s.d); sk("s3s"+s.st); el.innerHTML=`<div class="lsrow"><img class="lsanta" src="${A.santaf}" alt="Papá Noel"><div class="lstx"><small>${s.st==="on"?"PAPÁ NOEL ESTÁ AHORA":"SANTA TE ESPERA"}</small><div class="big sm">${s.st==="on"?"¡Ven a verlo!":(s.st==="today"?"Hoy ":WD3[dt.getDay()]+" "+s.d+" · ")+s.r[0]}</div><b>${s.st==="on"?"Hasta las "+s.r[1]:"De "+s.r[0]+" a "+s.r[1]}</b><span class="lp">📍 Casa de Papá Noel</span></div></div>`; return; }
   if(slot===3){ sk("s3"); el.innerHTML=`<small>¿NO SABES CUÁL ELEGIR?</small><div class="big sm">Tu taller ideal</div><b>Respóndeme <strong>2 preguntas</strong> y te recomiendo</b><span class="lp">✨ toca abajo y descúbrelo</span>`; return; }
   const top=(st==="now"?"AHORA · "+x.lugar.toUpperCase():(hoy?"HOY":WD[dt.getDay()].toUpperCase()+" "+x.d+" DIC")+" · "+x.h);
   const big=st==="now"?p2(n.getHours())+":"+p2(n.getMinutes()):cd(dt);
