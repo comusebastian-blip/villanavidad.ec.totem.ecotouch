@@ -762,7 +762,12 @@ function tags(x){ const q=quedan(x); let h="";
   
   h+= q===null?'<em>Cupos tentativos</em>':q===0?'<em class="z">Cupos agotados</em>':`<em class="q">Quedan ${q} cupos</em>`; return h; }
 // ---- uso / registros ----
-const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??JSON.parse(localStorage.getItem(k+"_bk"))??d}catch(e){return d}},set:(k,v)=>{try{const s=JSON.stringify(v);localStorage.setItem(k,s);localStorage.setItem(k+"_bk",s)}catch(e){}}};
+const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??JSON.parse(localStorage.getItem(k+"_bk"))??d}catch(e){return d}},set:(k,v)=>{try{const s=JSON.stringify(v);localStorage.setItem(k,s);localStorage.setItem(k+"_bk",s)}catch(e){} if(/^vnt_(inscritos|cartas|uso)$/.test(k)) IDB.put(k,v);}};
+const IDB={db:null,open(){return new Promise(r=>{try{const q=indexedDB.open("vnt_respaldo",1);q.onupgradeneeded=()=>q.result.createObjectStore("kv");q.onsuccess=()=>{IDB.db=q.result;r(IDB.db)};q.onerror=()=>r(null);}catch(e){r(null)}})},
+  async put(k,v){try{const db=IDB.db||await IDB.open(); if(!db) return; db.transaction("kv","readwrite").objectStore("kv").put(JSON.parse(JSON.stringify(v)),k);}catch(e){}},
+  async get(k){try{const db=IDB.db||await IDB.open(); if(!db) return null; return await new Promise(r=>{const q=db.transaction("kv").objectStore("kv").get(k);q.onsuccess=()=>r(q.result??null);q.onerror=()=>r(null);});}catch(e){return null}}};
+(async()=>{ for(const k of ["vnt_inscritos","vnt_cartas"]){ const a=LS.get(k,[]), b=(await IDB.get(k))||[]; const key=x=>(x.codigo||"")+"|"+(x.fecha||"")+"|"+(x.nombre||""); const m=new Map(); [...b,...a].forEach(x=>m.set(key(x),x)); const all=[...m.values()]; if(all.length!==a.length||all.length!==b.length) LS.set(k,all); }
+  const u=LS.get("vnt_uso",null), ub=await IDB.get("vnt_uso"); if(!u&&ub) LS.set("vnt_uso",ub); else if(u) IDB.put("vnt_uso",u); })();
 try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){}
 const USO={inc(k,sub){ const u=LS.get("vnt_uso",{}), d=new Date(), dk=d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
   u[dk]=u[dk]||{toques:0,sesiones:0,horas:{},talleres:{},dias:{},mapa:0,ig:0}; const x=u[dk];
@@ -940,8 +945,12 @@ function admin(){ openMod(`<h2>Panel Ecotouch</h2><div class="meta">Ingresa el P
     const R=LS.get("vnt_inscritos",[]), U=LS.get("vnt_uso",{}); let to=0; Object.values(U).forEach(x=>to+=x.toques||0);
     openMod(`<h2>Panel Ecotouch</h2><div class="adm"><div class="row">Registros de cupo<b>${R.length}</b></div><div class="row">Personas inscritas<b>${R.reduce((a,b)=>a+(+b.personas||1),0)}</b></div><div class="row">Toques totales<b>${to}</b></div><div class="row">Hora Ecuador<b>${(()=>{const d=new Date(),i=vnHora.info();return p2(d.getHours())+":"+p2(d.getMinutes())+" · "+(i.correccionMin?"corregida "+i.correccionMin+" min":"equipo OK")})()}</b></div>
      <button class="btn" id="xl" style="margin-top:calc(var(--u)*1)">📊 Descargar reporte Excel</button><button class="btn ghost" data-close>Cerrar</button></div>`);
-    $("xl").onclick=()=>{ const b=reporte(), a=document.createElement("a"); a.href=URL.createObjectURL(b); const d=new Date(); a.download=`Talleres-Villa-Navidad-${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}-${p2(d.getHours())}${p2(d.getMinutes())}.xlsx`; document.body.appendChild(a); a.click(); a.remove(); };
+    $("xl").onclick=()=>bajarReporte();
   }; }
+function bajarReporte(tag){ const b=reporte(), a=document.createElement("a"); a.href=URL.createObjectURL(b); const d=new Date(); a.download=`Talleres-Villa-Navidad-${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}-${p2(d.getHours())}${p2(d.getMinutes())}${tag||""}.xlsx`; document.body.appendChild(a); a.click(); a.remove(); }
+setInterval(()=>{ const d=new Date(), hm=d.getHours()*60+d.getMinutes(), slot=hm>=1290?"b":hm>=900?"a":""; if(!slot) return;
+  const k=d.toDateString()+slot; if(localStorage.getItem("vnt_autobk")===k) return; if(!LS.get("vnt_inscritos",[]).length&&!LS.get("vnt_cartas",[]).length) return;
+  try{ localStorage.setItem("vnt_autobk",k); bajarReporte("-respaldo"); }catch(e){} },30000);
 function reporte(){ const R=LS.get("vnt_inscritos",[]), U=LS.get("vnt_uso",{});
   const PR=id=>{const x=T.find(y=>y.id===id);return x?x.pnum:0;};
   const ins=[["Código","Fecha registro","Taller","Dicta","Lugar","Día","Hora","Nombre","Celular","Cupos","Precio unitario","Total a pagar","WhatsApp destino","Autoriza datos","Envió WhatsApp","Pagado","Confirmado"],...R.map(r=>[r.codigo||"",r.fecha,r.taller,r.quien,r.lugar||"",r.dia,r.hora,r.nombre,r.celular,+r.personas,PR(r.id),PR(r.id)*(+r.personas||1),r.destino||("Coordinadora - "+WA_TXT),r.autoriza,"","",""])];
