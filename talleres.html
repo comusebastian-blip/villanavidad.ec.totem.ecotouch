@@ -854,9 +854,8 @@ function reserva(id,tab){ const x=T.find(y=>y.id===id); if(!x) return; step(3); 
   openMod(head+xp+`<div class="flow"><span class="on">1 · Tus datos</span><i></i><span>2 · Envía por WhatsApp</span><i></i><span>3 · ${x.pnum>0?"Paga y listo":"¡Listo!"}</span></div>
    <form class="f" id="rf" autocomplete="off">
      <label>NOMBRE Y APELLIDO<input type="text" id="rn" maxlength="60" placeholder="Tu nombre"></label>
-     <label>TU CELULAR<input type="tel" id="rc" maxlength="10" inputmode="numeric" placeholder="09xxxxxxxx"></label>
+     <label>TU CELULAR <small style="opacity:.6;letter-spacing:0">(opcional)</small><input type="tel" id="rc" maxlength="10" inputmode="numeric" placeholder="09xxxxxxxx"></label>
      <label>¿CUÁNTOS CUPOS?<div class="step"><button type="button" data-np="-1">−</button><b id="np">1</b><button type="button" data-np="1">+</button><span class="tot">Total: <strong id="tot">${totalTxt(x,1)}</strong></span></div></label>
-     <label class="ok"><input type="checkbox" id="rk"><span>Autorizo el uso de mis datos <b>solo para reservar este taller</b>. No se usan para publicidad ni para otros fines (Ley Orgánica de Protección de Datos Personales).</span></label>
      <div class="err" id="re"></div>
      <button class="btn" type="submit">Continuar · ${x.pnum>0?"reservar y pagar":"reservar"} por WhatsApp ›</button>
    </form>
@@ -866,12 +865,11 @@ function reserva(id,tab){ const x=T.find(y=>y.id===id); if(!x) return; step(3); 
   $("sheet").onclick=e=>{ const b=e.target.closest("[data-np]"); if(b){ np=Math.max(1,Math.min(max,np+ +b.dataset.np)); $("np").textContent=np; $("tot").textContent=totalTxt(x,np); } };
   $("rf").onsubmit=e=>{ e.preventDefault(); const nm=$("rn").value.trim().replace(/\s+/g," "), cel=$("rc").value.replace(/\D/g,"");
     if(nm.length<3) return $("re").textContent="Escribe tu nombre y apellido.";
-    if(!/^09\d{8}$/.test(cel)) return $("re").textContent="El celular debe tener 10 dígitos y empezar con 09.";
-    if(!$("rk").checked) return $("re").textContent="Marca la autorización de datos para continuar.";
-    const R=LS.get("vnt_inscritos",[]); let rec=R.find(r=>r.id===x.id&&r.celular===cel);
+    if(cel&&!/^09\d{8}$/.test(cel)) return $("re").textContent="El celular debe tener 10 dígitos y empezar con 09.";
+    const R=LS.get("vnt_inscritos",[]); let rec=cel?R.find(r=>r.id===x.id&&r.celular===cel):null;
     const d=new Date();
     if(rec){ rec.personas=np; rec.nombre=nm; }
-    else { rec={id:x.id,codigo:code(x),fecha:d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+" "+p2(d.getHours())+":"+p2(d.getMinutes()),taller:x.nombre,quien:x.quien,lugar:x.lugar,dia:x.d+" dic",hora:x.hs,nombre:nm,celular:cel,personas:np,autoriza:"Sí"}; R.push(rec); }
+    else { rec={id:x.id,codigo:code(x),fecha:d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+" "+p2(d.getHours())+":"+p2(d.getMinutes()),taller:x.nombre,quien:x.quien,lugar:x.lugar,dia:x.d+" dic",hora:x.hs,nombre:nm,celular:cel,personas:np,autoriza:"—"}; R.push(rec); }
     LS.set("vnt_inscritos",R); confetti(); USO.inc("reservas");
     const cd=rec.codigo, msg=waReserva(x,nm,cel,np,cd), W=waFor(x); rec.destino=W.own?x.quien+(W.enc!==x.quien?" ("+W.enc+")":"")+" - "+W.txt:"Coordinadora - "+WA_TXT; LS.set("vnt_inscritos",R);
     openMod(`<div class="done"><div class="flow"><span class="ok">1 · Tus datos ✓</span><i></i><span class="on">2 · Envía por WhatsApp</span><i></i><span>3 · ${x.pnum>0?"Paga y listo":"¡Listo!"}</span></div>
