@@ -556,6 +556,11 @@ img.pimg{object-fit:cover;object-position:50% 55%;border-radius:50%;flex:none}
 .promo.disc .pring{width:calc(var(--u)*2.6);height:calc(var(--u)*2.6)}.promo.disc .pframe{display:none}
 .meta .tlogo{height:1.6em;vertical-align:-.45em}
 .tlogo{height:1.15em;width:auto;vertical-align:-.22em;margin:0 .35em 0 .1em;background:#fff;border-radius:.25em;padding:.08em .3em;box-shadow:0 0 0 1px #f3cf7a55}
+.xpress{margin-top:calc(var(--u)*2);border-radius:calc(var(--u)*2.2);padding:calc(var(--u)*2);background:linear-gradient(160deg,#0f3d2a,#0a2a1e);box-shadow:0 0 0 2px #25d36688,0 calc(var(--u)*1.4) calc(var(--u)*4) #0008;animation:xglow 2.6s ease-in-out infinite}
+.xpress .xh{text-align:center;margin-bottom:calc(var(--u)*1.2)}.xpress .xh span{display:inline-block;font:700 calc(var(--u)*1.35) Lexend,sans-serif;letter-spacing:.2em;color:#0a2a1e;background:#25d366;border-radius:calc(var(--u)*9);padding:calc(var(--u)*.4) calc(var(--u)*1.4)}.xpress .xh b{display:block;margin-top:calc(var(--u)*.8);font-size:calc(var(--u)*3.1);color:#fff;font-family:inherit}
+.xpress .wabig{margin-top:0}
+.xor{display:flex;align-items:center;gap:calc(var(--u)*1.4);margin:calc(var(--u)*2.2) 0 calc(var(--u)*.6);color:#efe8d2aa;font-size:calc(var(--u)*1.6);letter-spacing:.04em}.xor i{flex:1;height:1px;background:#efe8d244}
+@keyframes xglow{50%{box-shadow:0 0 0 2px #25d366cc,0 0 calc(var(--u)*3.4) #25d36655}}
 </style>
 
 </head>
@@ -844,8 +849,9 @@ function reserva(id,tab){ const x=T.find(y=>y.id===id); if(!x) return; step(3); 
     const W=waFor(x); openMod(head+`${PHONE?waBtn(waURL(msg,W.num),"Preguntar por WhatsApp"):""}<div class="wabig${PHONE?" ph":""}"><img src="${qrImg(waURL(msg,W.num))}" alt="QR WhatsApp"><div><small>${W.label}</small><b>${W.txt}</b><span>Escanea con la cámara de tu celular, se abre WhatsApp con tu pregunta lista. Solo toca <strong>Enviar</strong>.</span>${WA2_TXT?`<span class="alt">Número alterno: <strong>${WA2_TXT}</strong></span>`:""}</div></div>
       <button class="btn" data-tab="form" data-id="${esc(x.id)}" style="width:100%;margin-top:calc(var(--u)*1.6)">Mejor quiero reservar mi cupo</button>`); $("sheet").dataset.id=id; return; }
   if(q===0){ openMod(head+`<div class="note">Los cupos de este taller se agotaron.</div><button class="btn ghost" data-tab="pregunta" style="width:100%;margin-top:calc(var(--u)*1.4)">Preguntar si se libera un cupo</button>`); $("sheet").dataset.id=id; return; }
-  let np=1;
-  openMod(head+`<div class="flow"><span class="on">1 · Tus datos</span><i></i><span>2 · Envía por WhatsApp</span><i></i><span>3 · ${x.pnum>0?"Paga y listo":"¡Listo!"}</span></div>
+  let np=1; const XW=waFor(x), xmsg=`Hola, quiero ${x.pnum>0?"reservar y pagar":"reservar"} el taller:\n${x.nombre} (${x.quien})\n${WD[dt.getDay()]} ${x.d} dic · ${x.hs} · Villa Navidad\nMi nombre:`; USO.inc("qr_express");
+  const xp=`<div class="xpress"><div class="xh"><span>⚡ RESERVA EXPRÉS</span><b>Escanea y reserva en 5 segundos</b></div>${PHONE?waBtn(waURL(xmsg,XW.num),"Reservar por WhatsApp"):""}<div class="wabig${PHONE?" ph":""}"><img src="${qrImg(waURL(xmsg,XW.num))}" alt="QR reserva exprés"><div><small>1 · ABRE LA CÁMARA DE TU CELULAR</small><b>2 · Escanea este código</b><span>3 · Se abre WhatsApp con tu reserva escrita: pon tu nombre y toca <strong>Enviar</strong>. ${XW.own?"<strong>"+esc(XW.enc)+"</strong>":"La coordinadora"} te confirma${x.pnum>0?" y te pasa los datos de pago":""}.</span></div></div></div><div class="xor"><i></i><span>o regístrate aquí en la pantalla</span><i></i></div>`;
+  openMod(head+xp+`<div class="flow"><span class="on">1 · Tus datos</span><i></i><span>2 · Envía por WhatsApp</span><i></i><span>3 · ${x.pnum>0?"Paga y listo":"¡Listo!"}</span></div>
    <form class="f" id="rf" autocomplete="off">
      <label>NOMBRE Y APELLIDO<input type="text" id="rn" maxlength="60" placeholder="Tu nombre"></label>
      <label>TU CELULAR<input type="tel" id="rc" maxlength="10" inputmode="numeric" placeholder="09xxxxxxxx"></label>
