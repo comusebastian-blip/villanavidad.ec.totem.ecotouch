@@ -551,9 +551,9 @@ img.pimg{object-fit:cover;object-position:50% 55%;border-radius:50%;flex:none}
 .pring::after{animation-delay:.8s}
 .pt2 small{display:block;font-size:calc(var(--u)*1.2);letter-spacing:.24em;color:#f6d7b3;font-weight:700}
 .pt2 b{display:block;font-family:Gloock,Georgia,serif;font-weight:400;font-size:calc(var(--u)*3.2);color:#fff4dc;line-height:1.1}
-.promo.disc .ptap2{padding:calc(var(--u)*.6) calc(var(--u)*1.8) calc(var(--u)*.6) calc(var(--u)*1);bottom:calc(var(--u)*3);background:#0a1234aa;border:1px solid #f3cf7a66;box-shadow:none;animation:none;backdrop-filter:blur(calc(var(--u)*.5));opacity:.85}
-.promo.disc .ptap2 small{display:none}.promo.disc .pt2 b{font-family:Lexend,sans-serif;font-size:calc(var(--u)*1.5);color:#f3cf7a}
-.promo.disc .pring{width:calc(var(--u)*2.6);height:calc(var(--u)*2.6)}.promo.disc .pframe{display:none}
+.promo.pdisc .ptap2{padding:calc(var(--u)*.6) calc(var(--u)*1.8) calc(var(--u)*.6) calc(var(--u)*1);bottom:calc(var(--u)*3);background:#0a1234aa;border:1px solid #f3cf7a66;box-shadow:none;animation:none;backdrop-filter:blur(calc(var(--u)*.5));opacity:.85}
+.promo.pdisc .ptap2 small{display:none}.promo.pdisc .pt2 b{font-family:Lexend,sans-serif;font-size:calc(var(--u)*1.5);color:#f3cf7a}
+.promo.pdisc .pring{width:calc(var(--u)*2.6);height:calc(var(--u)*2.6)}.promo.pdisc .pframe{display:none}
 .meta .tlogo{height:1.6em;vertical-align:-.45em}
 .tlogo{height:1.15em;width:auto;vertical-align:-.22em;margin:0 .35em 0 .1em;background:#fff;border-radius:.25em;padding:.08em .3em;box-shadow:0 0 0 1px #f3cf7a55}
 .xpress{margin-top:calc(var(--u)*2);border-radius:calc(var(--u)*2.2);padding:calc(var(--u)*2);background:linear-gradient(160deg,#0f3d2a,#0a2a1e);box-shadow:0 0 0 2px #25d36688,0 calc(var(--u)*1.4) calc(var(--u)*4) #0008;animation:xglow 2.6s ease-in-out infinite}
@@ -572,6 +572,7 @@ img.pimg{object-fit:cover;object-position:50% 55%;border-radius:50%;flex:none}
 .promo.wq .pqr{display:flex!important;position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(var(--u)*15.5);align-items:center;gap:calc(var(--u)*1.2);max-width:calc(var(--u)*46);padding:calc(var(--u)*1.1) calc(var(--u)*1.6) calc(var(--u)*1.1) calc(var(--u)*1.1);border-radius:calc(var(--u)*1.8);background:#fffaf0ee;color:#0f1a45;box-shadow:0 0 0 calc(var(--u)*.25) #f3cf7a,0 calc(var(--u)*1) calc(var(--u)*3) #000a;animation:pqin .8s ease .6s both}@keyframes pqin{from{opacity:0;transform:translate(-50%,calc(var(--u)*1.4))}to{opacity:1;transform:translate(-50%,0)}}
 .pqr img{width:calc(var(--u)*11);height:calc(var(--u)*11);flex:none;image-rendering:pixelated}.pqr div{display:flex;flex-direction:column;gap:calc(var(--u)*.3)}
 .pqr small{font:700 calc(var(--u)*1.1) Lexend,sans-serif;letter-spacing:.12em;color:#8e2a2e}.pqr b{font-family:Gloock,Georgia,serif;font-weight:400;font-size:calc(var(--u)*2.3);line-height:1.05}.pqr span{font-size:calc(var(--u)*1.3);color:#1f8a4c;font-weight:600}
+.promo.pdisc .pbar{opacity:.35;height:calc(var(--u)*.3)}.promo.pdisc .pbar i{box-shadow:none}
 </style>
 
 </head>
@@ -3297,7 +3298,7 @@ $("app").addEventListener("click",e=>{
 });
 let pIdx=(()=>{try{return +localStorage.getItem("vnt_pidx")||0}catch(e){return 0}})(), pLast=-1e9, pOn=false;
 function promoStart(){ if(!PROMOS.length) return; pIdx=pIdx%PROMOS.length; const p=PROMOS[pIdx], v=$("pv"); pIdx++; try{localStorage.setItem("vnt_pidx",pIdx%PROMOS.length)}catch(e){} pOn=true; USO.inc("video");
-  p.k=p.k||0; clearTimeout(pT); $("promo").classList.remove("out"); v.classList.remove("vis"); v._f=0; v.src=VBASE[p.k]+p.f; v.onloadedmetadata=()=>{ if(p.ini) try{v.currentTime=p.ini;}catch(e){} }; v.onplaying=()=>{ if(pOn) v.classList.add("vis"); }; $("pbrand").style.display=p.marca?"":"none"; $("promo").classList.toggle("disc",!p.marca&&!p.cta); $("pcta").textContent=p.cta||(p.marca===2?"Toca y escríbele a Santa":"Toca para ver los talleres"); if(p.marca===2){ const s=santaNow(); $("pbk").textContent="SANTA TE ESPERA"; $("pbt").textContent=s?(s.st==="on"?"¡Está aquí ahora!":(s.st==="today"?"Hoy ":WD[new Date(2026,11,s.d).getDay()]+" "+s.d+" · ")+s.r[0]+" – "+s.r[1]):"Casa de Papá Noel"; } else if(p.marca){ $("pbk").textContent="TALLERES"; $("pbt").textContent="Crea tu magia hecha a mano"; } $("promo").classList.add("on"); const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>promoEnd());
+  p.k=p.k||0; clearTimeout(pT); $("promo").classList.remove("out"); v.classList.remove("vis"); v._f=0; v.src=VBASE[p.k]+p.f; v.onloadedmetadata=()=>{ if(p.ini) try{v.currentTime=p.ini;}catch(e){} }; v.onplaying=()=>{ if(pOn) v.classList.add("vis"); }; $("pbrand").style.display=p.marca?"":"none"; $("promo").classList.toggle("pdisc",!p.marca&&!p.cta); $("pcta").textContent=p.cta||(p.marca===2?"Toca y escríbele a Santa":"Toca para ver los talleres"); if(p.marca===2){ const s=santaNow(); $("pbk").textContent="SANTA TE ESPERA"; $("pbt").textContent=s?(s.st==="on"?"¡Está aquí ahora!":(s.st==="today"?"Hoy ":WD[new Date(2026,11,s.d).getDay()]+" "+s.d+" · ")+s.r[0]+" – "+s.r[1]):"Casa de Papá Noel"; } else if(p.marca){ $("pbk").textContent="TALLERES"; $("pbt").textContent="Crea tu magia hecha a mano"; } $("promo").classList.add("on"); const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>promoEnd());
   v.ontimeupdate=()=>{ const fin=Math.min(p.fin||1e9,v.duration||1e9); if(v.duration) $("pbar").style.width=Math.min(100,v.currentTime/fin*100)+"%"; if(v.duration&&!v._f&&fin-v.currentTime<.95){ v._f=1; promoEnd(); } }; v.onended=()=>promoEnd(); v.onerror=()=>{ if(p.k<VBASE.length-1){ p.k++; v.src=VBASE[p.k]+p.f; const q=v.play(); if(q&&q.catch) q.catch(()=>{}); } else promoEnd(); }; }
 let pT=0;
 function promoEnd(home){ if(!pOn) return; pOn=false; pLast=Date.now(); idle=0; const v=$("pv"); $("promo").classList.add("out"); $("promo").classList.remove("on"); clearTimeout(pT); pT=setTimeout(()=>{ try{v.pause();}catch(e){} v.classList.remove("vis"); $("promo").classList.remove("out"); },1000); if(home) show("home"); }
