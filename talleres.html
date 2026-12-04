@@ -463,9 +463,9 @@ img.pimg{object-fit:cover;object-position:50% 55%;border-radius:50%;flex:none}
 .orwa{margin-top:calc(var(--u)*1.2);font-size:calc(var(--u)*1.35);color:#cfd5ea}.orwa a{color:#7fe0a5;font-weight:600}
 
 /* v16 · video promocional */
-.promo{position:absolute;inset:0;z-index:60;background:#000;opacity:0;pointer-events:none;transition:opacity .6s}
+.promo{position:absolute;inset:0;z-index:60;background:radial-gradient(120% 80% at 50% 40%,#1a2a6c 0%,#0a1234 60%,#050a1f 100%);opacity:0;pointer-events:none;transition:opacity .9s cubic-bezier(.4,0,.2,1)}
 .promo.on{opacity:1;pointer-events:auto}
-.promo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.promo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}.promo video.vis{opacity:1;transform:scale(1)}.promo.out video{opacity:0;transform:scale(1.03);transition:opacity .9s ease,transform .9s ease}
 .promo .ptap{position:absolute;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(var(--u)*4);display:flex;align-items:center;gap:calc(var(--u)*.9);padding:calc(var(--u)*1) calc(var(--u)*2.2) calc(var(--u)*1) calc(var(--u)*1.6);border-radius:99px;background:#0f1a45d9;border:1px solid #f3cf7a99;color:var(--gd);font-weight:600;font-size:calc(var(--u)*1.8);white-space:nowrap;backdrop-filter:blur(calc(var(--u)*.6));animation:tb 1.8s ease-in-out infinite}
 .promo .ptap span{width:calc(var(--u)*1.1);height:calc(var(--u)*1.1);border-radius:50%;background:#ffd36a;box-shadow:0 0 calc(var(--u)*1) #ffd36a}
 .cat.vid{background:#f2357a;border-color:#f2357a;color:#fff;font-weight:600}
@@ -625,7 +625,7 @@ const A={santar:"data:image/webp;base64,UklGRlyhAQBXRUJQVlA4IFChAQDwfwidASpMBEwE
 /* ===== VIDEOS EN MODO ESPERA (editable) =====
    Se reproducen solos cuando nadie toca el tótem. Cada:  primero a los X s sin uso, luego cada Y s. */
 const VBASE=["videos/","https://cdn.jsdelivr.net/gh/comusebastian-blip/villanavidad.ec.totem.ecotouch@379d199846c2d15d3f572fc7e1905b6c21861ec9/videos/","https://raw.githubusercontent.com/comusebastian-blip/villanavidad.ec.totem.ecotouch/379d199846c2d15d3f572fc7e1905b6c21861ec9/videos/"];
-const PROMOS=[{f:"talleres-reel-mad.mp4",nombre:"Talleres de la Villa",cta:"Toca y reserva tu taller"},{f:"santa-villa.mp4",nombre:"Papá Noel",marca:2},{f:"avant-estudio.mp4",nombre:"Avant Estudio"}], PROMO_IDLE=12, PROMO_CADA=20;
+const PROMOS=[{f:"talleres-reel-mad.mp4",ini:.1,fin:20.15,nombre:"Talleres de la Villa",cta:"Toca y reserva tu taller"},{f:"santa-villa.mp4",ini:.22,nombre:"Papá Noel",marca:2},{f:"avant-estudio.mp4",fin:15.5,nombre:"Avant Estudio"}], PROMO_IDLE=12, PROMO_CADA=20;
 const IG="@villanavidad.ec", PIN="2026", IDLE=45;
 const WA="593983091178", WA_TXT="098 309 1178";
 const WA2_TXT="";
@@ -3271,9 +3271,10 @@ $("app").addEventListener("click",e=>{
 });
 let pIdx=0, pLast=-1e9, pOn=false;
 function promoStart(){ if(!PROMOS.length) return; const p=PROMOS[pIdx%PROMOS.length], v=$("pv"); pIdx++; pOn=true; USO.inc("video");
-  p.k=p.k||0; v.src=VBASE[p.k]+p.f; v.currentTime=0; $("pbrand").style.display=p.marca?"":"none"; $("promo").classList.toggle("disc",!p.marca&&!p.cta); $("pcta").textContent=p.cta||(p.marca===2?"Toca y escríbele a Santa":"Toca para ver los talleres"); if(p.marca===2){ const s=santaNow(); $("pbk").textContent="SANTA TE ESPERA"; $("pbt").textContent=s?(s.st==="on"?"¡Está aquí ahora!":(s.st==="today"?"Hoy ":WD[new Date(2026,11,s.d).getDay()]+" "+s.d+" · ")+s.r[0]+" – "+s.r[1]):"Casa de Papá Noel"; } else if(p.marca){ $("pbk").textContent="TALLERES"; $("pbt").textContent="Crea tu magia hecha a mano"; } $("promo").classList.add("on"); const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>promoEnd());
-  v.ontimeupdate=()=>{ if(v.duration) $("pbar").style.width=(v.currentTime/v.duration*100)+"%"; }; v.onended=()=>promoEnd(); v.onerror=()=>{ if(p.k<VBASE.length-1){ p.k++; v.src=VBASE[p.k]+p.f; const q=v.play(); if(q&&q.catch) q.catch(()=>{}); } else promoEnd(); }; }
-function promoEnd(home){ if(!pOn) return; pOn=false; pLast=Date.now(); idle=0; $("promo").classList.remove("on"); try{$("pv").pause();}catch(e){} if(home) show("home"); }
+  p.k=p.k||0; clearTimeout(pT); $("promo").classList.remove("out"); v.classList.remove("vis"); v._f=0; v.src=VBASE[p.k]+p.f; v.onloadedmetadata=()=>{ if(p.ini) try{v.currentTime=p.ini;}catch(e){} }; v.onplaying=()=>{ if(pOn) v.classList.add("vis"); }; $("pbrand").style.display=p.marca?"":"none"; $("promo").classList.toggle("disc",!p.marca&&!p.cta); $("pcta").textContent=p.cta||(p.marca===2?"Toca y escríbele a Santa":"Toca para ver los talleres"); if(p.marca===2){ const s=santaNow(); $("pbk").textContent="SANTA TE ESPERA"; $("pbt").textContent=s?(s.st==="on"?"¡Está aquí ahora!":(s.st==="today"?"Hoy ":WD[new Date(2026,11,s.d).getDay()]+" "+s.d+" · ")+s.r[0]+" – "+s.r[1]):"Casa de Papá Noel"; } else if(p.marca){ $("pbk").textContent="TALLERES"; $("pbt").textContent="Crea tu magia hecha a mano"; } $("promo").classList.add("on"); const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>promoEnd());
+  v.ontimeupdate=()=>{ const fin=Math.min(p.fin||1e9,v.duration||1e9); if(v.duration) $("pbar").style.width=Math.min(100,v.currentTime/fin*100)+"%"; if(v.duration&&!v._f&&fin-v.currentTime<.95){ v._f=1; promoEnd(); } }; v.onended=()=>promoEnd(); v.onerror=()=>{ if(p.k<VBASE.length-1){ p.k++; v.src=VBASE[p.k]+p.f; const q=v.play(); if(q&&q.catch) q.catch(()=>{}); } else promoEnd(); }; }
+let pT=0;
+function promoEnd(home){ if(!pOn) return; pOn=false; pLast=Date.now(); idle=0; const v=$("pv"); $("promo").classList.add("out"); $("promo").classList.remove("on"); clearTimeout(pT); pT=setTimeout(()=>{ try{v.pause();}catch(e){} v.classList.remove("vis"); $("promo").classList.remove("out"); },1000); if(home) show("home"); }
 $("promo").addEventListener("pointerdown",e=>{ e.stopPropagation(); USO.inc("video_toque"); promoEnd(true); });
 setInterval(()=>{ if(pOn||$("mod").classList.contains("on")) return; const inI=$("intro").classList.contains("on"), inH=$("home").classList.contains("on");
   if(inI&&idle>=PROMO_IDLE&&Date.now()-pLast>PROMO_CADA*1000) return promoStart();
