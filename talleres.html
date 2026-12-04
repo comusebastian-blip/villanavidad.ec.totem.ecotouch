@@ -3269,8 +3269,8 @@ $("app").addEventListener("click",e=>{
   if(e.target.closest("#wig")) return igMod();
   if(e.target.closest("#admlogo")){ const now=Date.now(); lc=now-lt<700?lc+1:1; lt=now; if(lc>=5){ lc=0; admin(); } }
 });
-let pIdx=0, pLast=-1e9, pOn=false;
-function promoStart(){ if(!PROMOS.length) return; const p=PROMOS[pIdx%PROMOS.length], v=$("pv"); pIdx++; pOn=true; USO.inc("video");
+let pIdx=(()=>{try{return +localStorage.getItem("vnt_pidx")||0}catch(e){return 0}})(), pLast=-1e9, pOn=false;
+function promoStart(){ if(!PROMOS.length) return; pIdx=pIdx%PROMOS.length; const p=PROMOS[pIdx], v=$("pv"); pIdx++; try{localStorage.setItem("vnt_pidx",pIdx%PROMOS.length)}catch(e){} pOn=true; USO.inc("video");
   p.k=p.k||0; clearTimeout(pT); $("promo").classList.remove("out"); v.classList.remove("vis"); v._f=0; v.src=VBASE[p.k]+p.f; v.onloadedmetadata=()=>{ if(p.ini) try{v.currentTime=p.ini;}catch(e){} }; v.onplaying=()=>{ if(pOn) v.classList.add("vis"); }; $("pbrand").style.display=p.marca?"":"none"; $("promo").classList.toggle("disc",!p.marca&&!p.cta); $("pcta").textContent=p.cta||(p.marca===2?"Toca y escríbele a Santa":"Toca para ver los talleres"); if(p.marca===2){ const s=santaNow(); $("pbk").textContent="SANTA TE ESPERA"; $("pbt").textContent=s?(s.st==="on"?"¡Está aquí ahora!":(s.st==="today"?"Hoy ":WD[new Date(2026,11,s.d).getDay()]+" "+s.d+" · ")+s.r[0]+" – "+s.r[1]):"Casa de Papá Noel"; } else if(p.marca){ $("pbk").textContent="TALLERES"; $("pbt").textContent="Crea tu magia hecha a mano"; } $("promo").classList.add("on"); const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>promoEnd());
   v.ontimeupdate=()=>{ const fin=Math.min(p.fin||1e9,v.duration||1e9); if(v.duration) $("pbar").style.width=Math.min(100,v.currentTime/fin*100)+"%"; if(v.duration&&!v._f&&fin-v.currentTime<.95){ v._f=1; promoEnd(); } }; v.onended=()=>promoEnd(); v.onerror=()=>{ if(p.k<VBASE.length-1){ p.k++; v.src=VBASE[p.k]+p.f; const q=v.play(); if(q&&q.catch) q.catch(()=>{}); } else promoEnd(); }; }
 let pT=0;
