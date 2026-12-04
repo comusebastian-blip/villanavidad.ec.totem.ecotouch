@@ -3269,7 +3269,9 @@ function promoStart(){ if(!PROMOS.length) return; const p=PROMOS[pIdx%PROMOS.len
   v.ontimeupdate=()=>{ if(v.duration) $("pbar").style.width=(v.currentTime/v.duration*100)+"%"; }; v.onended=()=>promoEnd(); v.onerror=()=>{ if(p.k<VBASE.length-1){ p.k++; v.src=VBASE[p.k]+p.f; const q=v.play(); if(q&&q.catch) q.catch(()=>{}); } else promoEnd(); }; }
 function promoEnd(home){ if(!pOn) return; pOn=false; pLast=Date.now(); idle=0; $("promo").classList.remove("on"); try{$("pv").pause();}catch(e){} if(home) show("home"); }
 $("promo").addEventListener("pointerdown",e=>{ e.stopPropagation(); USO.inc("video_toque"); promoEnd(true); });
-setInterval(()=>{ if(!pOn&&$("intro").classList.contains("on")&&!$("mod").classList.contains("on")&&idle>=PROMO_IDLE&&Date.now()-pLast>PROMO_CADA*1000) promoStart(); },1000);
+setInterval(()=>{ if(pOn||$("mod").classList.contains("on")) return; const inI=$("intro").classList.contains("on"), inH=$("home").classList.contains("on");
+  if(inI&&idle>=PROMO_IDLE&&Date.now()-pLast>PROMO_CADA*1000) return promoStart();
+  if(inH&&idle>=20&&Date.now()-pLast>PROMO_CADA*1000){ show("intro"); idle=PROMO_IDLE; pLast=0; promoStart(); } },1000);
 const HDR=[["LA MAGIA SE HACE A MANO","Talleres de la Villa"],["DEL 3 AL 13 DE DICIEMBRE","Talleres de la Villa"],["🎅 ESCRÍBELE A SANTA","Talleres de la Villa"],["EN FAMILIA · TODAS LAS EDADES","Talleres de la Villa"]]; let hdi=0;
 setInterval(()=>{ const k=$("hdk"); if(!k||!$("home").classList.contains("on")) return; hdi=(hdi+1)%HDR.length; k.style.opacity=0; setTimeout(()=>{ k.textContent=HDR[hdi][0]; k.style.opacity=1; },350); },4000);
 setInterval(()=>{ lock(); if($("home").classList.contains("on")){ hero(); if(new Date().getSeconds()===0) santaStrip(); } idle++; if(idle>=(document.activeElement&&/INPUT/.test(document.activeElement.tagName)?IDLE*3:IDLE)&&!$("intro").classList.contains("on")){ show("intro"); } },1000);
