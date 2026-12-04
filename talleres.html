@@ -856,7 +856,7 @@ function reserva(id,tab){ const x=T.find(y=>y.id===id); if(!x) return; step(3); 
      <label>NOMBRE Y APELLIDO<input type="text" id="rn" maxlength="60" placeholder="Tu nombre"></label>
      <label>TU CELULAR<input type="tel" id="rc" maxlength="10" inputmode="numeric" placeholder="09xxxxxxxx"></label>
      <label>¿CUÁNTOS CUPOS?<div class="step"><button type="button" data-np="-1">−</button><b id="np">1</b><button type="button" data-np="1">+</button><span class="tot">Total: <strong id="tot">${totalTxt(x,1)}</strong></span></div></label>
-     <label class="ok"><input type="checkbox" id="rk"><span>Autorizo a Villa Navidad a usar mis datos para gestionar mi reserva y contactarme sobre el evento, conforme a la Ley Orgánica de Protección de Datos Personales.</span></label>
+     <label class="ok"><input type="checkbox" id="rk"><span>Autorizo el uso de mis datos <b>solo para reservar este taller</b>. No se usan para publicidad ni para otros fines (Ley Orgánica de Protección de Datos Personales).</span></label>
      <div class="err" id="re"></div>
      <button class="btn" type="submit">Continuar · ${x.pnum>0?"reservar y pagar":"reservar"} por WhatsApp ›</button>
    </form>
