@@ -595,6 +595,11 @@ html.lite #snow{opacity:.6}
 .cert small{font:700 calc(var(--u)*1.1) Lexend,sans-serif;letter-spacing:.16em;color:#8e2a2e}.cert b{font-family:Gloock,Georgia,serif;font-weight:400;font-size:calc(var(--u)*4);color:#0f1a45}.cert span{font-size:calc(var(--u)*1.8)}.cert em{font-style:normal;font-size:calc(var(--u)*2.6)}
 .cbtns{display:flex;gap:calc(var(--u)*1);justify-content:center;flex-wrap:wrap;margin-top:calc(var(--u)*1.6)}
 .lcarta{display:inline-block;margin-top:calc(var(--u)*.6);padding:calc(var(--u)*.35) calc(var(--u)*1.2);border-radius:calc(var(--u)*9);background:#8e2a2e;color:#fff4dc;font:600 calc(var(--u)*1.35) Lexend,sans-serif;animation:lc 2.4s ease-in-out infinite}@keyframes lc{50%{transform:scale(1.05)}}
+.cart .cpaper{padding:calc(var(--u)*1.6) calc(var(--u)*1.8) calc(var(--u)*1.6)}.cart .cpaper h2{margin:0;font-size:calc(var(--u)*2.9)}.cart .cpaper .cs{width:calc(var(--u)*8.5);height:calc(var(--u)*8.5)}.cart .cbuzon{font-size:calc(var(--u)*1.4);margin-top:calc(var(--u)*.6)}
+.cart .cq{margin:calc(var(--u)*1.1) 0 calc(var(--u)*.5);font-size:calc(var(--u)*1.25)}.cart .cbu button{padding:calc(var(--u)*.7) calc(var(--u)*.3);font-size:calc(var(--u)*1.25)}
+.cart .creg{grid-template-columns:repeat(6,1fr);gap:calc(var(--u)*.5)}.cart .creg button{padding:calc(var(--u)*.6) calc(var(--u)*.2);font-size:calc(var(--u)*1.05);gap:calc(var(--u)*.2)}.cart .creg i{font-size:calc(var(--u)*2.6)}
+.cart .cnl{margin-top:calc(var(--u)*1.1)}.cdes{margin-top:calc(var(--u)*.8);width:100%;border:1px dashed #c9b88f;background:transparent;color:#8e2a2e;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*.7);font:600 calc(var(--u)*1.35) Lexend,sans-serif}
+.cart textarea{margin-top:calc(var(--u)*.8)!important}.cart .csend{margin-top:calc(var(--u)*1.1);font-size:calc(var(--u)*2.1)}
 </style>
 
 </head>
@@ -715,11 +720,13 @@ const REGALOS=[["🧸","Un peluche"],["🚲","Una bici"],["🎮","Un videojuego"
 function cartasHoy(){ const k=new Date(), d=k.getFullYear()+"-"+p2(k.getMonth()+1)+"-"+p2(k.getDate()); const C=LS.get("vnt_cartas",[]); return {hoy:C.filter(c=>(c.fecha||"").startsWith(d)).length, total:C.length}; }
 function carta(){ USO.inc("carta"); clearInterval(snowT); const N=cartasHoy(); const sel=new Set(); let bueno="";
   openMod(`<div class="cart"><div class="cpaper"><img class="cs" src="${A.santaf}" alt=""><div class="cbuzon">📬 ${N.total>0?(N.total===1?"¡Ya hay <b>1</b> carta en el buzón mágico!":`¡Ya van <b>${N.total}</b> cartas en el buzón mágico!`):"¡Sé el primero en escribirle!"}</div><h2>Querido Papá Noel</h2>
-    <form class="f" id="cf" autocomplete="off"><label>TU NOMBRE<input type="text" id="cn" maxlength="30" placeholder="¿Cómo te llamas?"></label>
-    <div class="cq">¿Te portaste bien este año?</div><div class="cbu"><button type="button" data-b="⭐ ¡Muy bien!">⭐ ¡Muy bien!</button><button type="button" data-b="😇 Casi siempre">😇 Casi siempre</button><button type="button" data-b="🙈 Voy a mejorar">🙈 Voy a mejorar</button></div>
+    <form class="f" id="cf" autocomplete="off">
     <div class="cq">Toca lo que quieres pedir 🎁</div><div class="creg">${REGALOS.map(r=>`<button type="button" data-r="${r[1]}"><i>${r[0]}</i>${r[1]}</button>`).join("")}</div>
-    <label>ESCRÍBELE TU DESEO <small style="opacity:.6;letter-spacing:0">(opcional si elegiste regalos)</small><textarea id="ct" maxlength="240" rows="3" placeholder="Querido Papá Noel, este año quiero…"></textarea></label>
+    <div class="cq">¿Te portaste bien este año?</div><div class="cbu"><button type="button" data-b="⭐ ¡Muy bien!">⭐ ¡Muy bien!</button><button type="button" data-b="😇 Casi siempre">😇 Casi siempre</button><button type="button" data-b="🙈 Voy a mejorar">🙈 Voy a mejorar</button></div>
+    <label class="cnl">TU NOMBRE<input type="text" id="cn" maxlength="30" placeholder="¿Cómo te llamas?"></label>
+    <button type="button" class="cdes" id="cdes">✏️ Quiero escribirle algo más</button><textarea id="ct" maxlength="240" rows="2" placeholder="Querido Papá Noel, este año quiero…" style="display:none"></textarea>
     <div class="err" id="ce"></div><button class="btn csend" type="submit">✉️ Enviar mi carta al Polo Norte</button></form></div></div>`);
+  $("cdes").onclick=()=>{ $("cdes").style.display="none"; $("ct").style.display=""; $("ct").focus(); };
   $("sheet").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{ const r=b.dataset.r; sel.has(r)?sel.delete(r):sel.add(r); b.classList.toggle("on",sel.has(r)); });
   $("sheet").querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{ bueno=b.dataset.b; $("sheet").querySelectorAll("[data-b]").forEach(o=>o.classList.toggle("on",o===b)); });
   $("cf").onsubmit=e=>{ e.preventDefault(); const n=$("cn").value.trim(), d=$("ct").value.trim(); if(n.length<2) return $("ce").textContent="Escribe tu nombre para que Papá Noel sepa quién eres.";
