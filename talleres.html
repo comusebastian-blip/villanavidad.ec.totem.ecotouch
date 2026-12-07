@@ -600,6 +600,17 @@ html.lite #snow{opacity:.6}
 .cart .creg{grid-template-columns:repeat(6,1fr);gap:calc(var(--u)*.5)}.cart .creg button{padding:calc(var(--u)*.6) calc(var(--u)*.2);font-size:calc(var(--u)*1.05);gap:calc(var(--u)*.2)}.cart .creg i{font-size:calc(var(--u)*2.6)}
 .cart .cnl{margin-top:calc(var(--u)*1.1)}.cdes{margin-top:calc(var(--u)*.8);width:100%;border:1px dashed #c9b88f;background:transparent;color:#8e2a2e;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*.7);font:600 calc(var(--u)*1.35) Lexend,sans-serif}
 .cart textarea{margin-top:calc(var(--u)*.8)!important}.cart .csend{margin-top:calc(var(--u)*1.1);font-size:calc(var(--u)*2.1)}
+.crow{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1)}
+.cmagic{display:block;position:relative}
+.cart input.brilla,.cart textarea.brilla{animation:brilla .9s ease-out}
+@keyframes brilla{0%{box-shadow:0 0 0 calc(var(--u)*.25) #f3cf7a,0 0 calc(var(--u)*2.4) #f3cf7acc}100%{box-shadow:0 0 0 0 #f3cf7a00,0 0 0 #f3cf7a00}}
+.chispa{position:absolute;z-index:5;pointer-events:none;font-size:calc(var(--u)*2.2);animation:chispa 1.1s ease-out forwards}
+@keyframes chispa{0%{transform:translate(0,0) scale(.4);opacity:0}20%{opacity:1;transform:translate(calc(var(--dx)*.3),calc(var(--u)*-1.5)) scale(1.1)}100%{transform:translate(var(--dx),calc(var(--u)*-7)) scale(.6) rotate(40deg);opacity:0}}
+.mod.carta{background:radial-gradient(120% 70% at 50% 10%,#2a4aa8cc 0%,#0d1a4ce6 45%,#050a1ff2 100%)}
+.mod.carta::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.8;background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 12%,#fff,transparent),radial-gradient(3px 3px at 40% 70%,#fff8,transparent),radial-gradient(2px 2px at 85% 50%,#fff,transparent),radial-gradient(3px 3px at 10% 80%,#fff8,transparent),radial-gradient(2px 2px at 55% 40%,#ffe9a8,transparent),radial-gradient(2px 2px at 30% 55%,#fff,transparent),radial-gradient(3px 3px at 90% 85%,#ffe9a8,transparent);background-size:100% 50%;animation:nieveC 14s linear infinite}
+@keyframes nieveC{to{background-position:0 100%,0 100%,0 100%,0 100%,0 100%,0 100%,0 100%,0 100%}}
+.mod.carta .sheet{background:linear-gradient(180deg,#8e2a2ef2,#5a1418f2 30%,#2a0c10f2);border-top:2px solid #f3cf7a;box-shadow:0 calc(var(--u)*-1) calc(var(--u)*6) #f3cf7a33}
+.cfin{display:grid;grid-template-columns:auto 1fr;gap:calc(var(--u)*1);align-items:center}.cfin .ghost{margin-top:calc(var(--u)*1.1);padding:calc(var(--u)*1.2) calc(var(--u)*1.6);font-size:calc(var(--u)*1.6);color:#8e2a2e!important;border:1px solid #c9b88f!important;background:#fff8!important}.cart textarea{min-height:calc(var(--u)*9)}
 </style>
 
 </head>
@@ -718,26 +729,34 @@ function santaSnow(){ clearInterval(snowT); const sh=$("sheet"); const box=docum
   for(let i=0;i<6;i++) setTimeout(mk,i*250); snowT=setInterval(mk,700); }
 const REGALOS=[["🧸","Un peluche"],["🚲","Una bici"],["🎮","Un videojuego"],["⚽","Una pelota"],["🎨","Cosas de arte"],["📚","Libros"],["🪀","Juguetes"],["👗","Ropa bonita"],["🐶","Una mascota"],["🧩","Juegos de mesa"],["💖","Amor para mi familia"],["🌎","Paz en el mundo"]];
 function cartasHoy(){ const k=new Date(), d=k.getFullYear()+"-"+p2(k.getMonth()+1)+"-"+p2(k.getDate()); const C=LS.get("vnt_cartas",[]); return {hoy:C.filter(c=>(c.fecha||"").startsWith(d)).length, total:C.length}; }
+function chispa(el){ const w=el.closest(".cmagic")||el.parentElement; el.classList.remove("brilla"); void el.offsetWidth; el.classList.add("brilla");
+  const r=el.getBoundingClientRect(), wr=$("sheet").getBoundingClientRect(); const ch=["✨","⭐","❄️","✨","💫"];
+  for(let i=0;i<2;i++){ const s=document.createElement("span"); s.className="chispa"; s.textContent=ch[Math.floor(Math.random()*ch.length)];
+    s.style.left=(r.left-wr.left+20+Math.random()*(r.width-40))+"px"; s.style.top=(r.top-wr.top+$("sheet").scrollTop+r.height*(.3+Math.random()*.5))+"px"; s.style.setProperty("--dx",(Math.random()*60-30)+"px");
+    $("sheet").appendChild(s); setTimeout(()=>s.remove(),1100); } }
 function carta(){ USO.inc("carta"); clearInterval(snowT); const N=cartasHoy(); const sel=new Set(); let bueno="";
   openMod(`<div class="cart"><div class="cpaper"><img class="cs" src="${A.santaf}" alt=""><div class="cbuzon">📬 ${N.total>0?(N.total===1?"¡Ya hay <b>1</b> carta en el buzón mágico!":`¡Ya van <b>${N.total}</b> cartas en el buzón mágico!`):"¡Sé el primero en escribirle!"}</div><h2>Querido Papá Noel</h2>
-    <form class="f" id="cf" autocomplete="off">
-    <div class="cq">Toca lo que quieres pedir 🎁</div><div class="creg">${REGALOS.map(r=>`<button type="button" data-r="${r[1]}"><i>${r[0]}</i>${r[1]}</button>`).join("")}</div>
-    <div class="cq">¿Te portaste bien este año?</div><div class="cbu"><button type="button" data-b="⭐ ¡Muy bien!">⭐ ¡Muy bien!</button><button type="button" data-b="😇 Casi siempre">😇 Casi siempre</button><button type="button" data-b="🙈 Voy a mejorar">🙈 Voy a mejorar</button></div>
-    <label class="cnl">TU NOMBRE<input type="text" id="cn" maxlength="30" placeholder="¿Cómo te llamas?"></label>
-    <button type="button" class="cdes" id="cdes">✏️ Quiero escribirle algo más</button><textarea id="ct" maxlength="240" rows="2" placeholder="Querido Papá Noel, este año quiero…" style="display:none"></textarea>
-    <div class="err" id="ce"></div><button class="btn csend" type="submit">✉️ Enviar mi carta al Polo Norte</button></form></div></div>`);
-  $("cdes").onclick=()=>{ $("cdes").style.display="none"; $("ct").style.display=""; $("ct").focus(); };
+    <form class="f" id="cf" autocomplete="off"><div class="cpaso" id="cpa">
+    <div class="cq">1 · Toca lo que quieres pedir 🎁</div><div class="creg">${REGALOS.map(r=>`<button type="button" data-r="${r[1]}"><i>${r[0]}</i>${r[1]}</button>`).join("")}</div>
+    <div class="cq">¿Te portaste bien este año?</div><div class="cbu"><button type="button" data-b="⭐ ¡Muy bien!">⭐ ¡Muy bien!</button><button type="button" data-b="😇 Casi siempre">😇 Casi siempre</button><button type="button" data-b="🙈 Voy a mejorar">🙈 Voy a mejorar</button></div><button type="button" class="btn csend" id="csig">Siguiente ✨</button></div><div class="cpaso" id="cpb" style="display:none"><div class="cq">2 · Firma tu carta ✍️</div>
+    <div class="crow"><label class="cnl">TU NOMBRE<input type="text" id="cn" maxlength="30" placeholder="¿Cómo te llamas?"></label><label class="cnl">CELULAR PAPÁ/MAMÁ<input type="tel" id="cc" maxlength="10" inputmode="numeric" placeholder="Opcional · 09…"></label></div>
+    <label class="cnl">ESCRÍBELE A PAPÁ NOEL ✨<span class="cmagic"><textarea id="ct" maxlength="240" rows="2" placeholder="Querido Papá Noel, este año quiero…"></textarea></span></label>
+    <div class="err" id="ce"></div><div class="cfin"><button type="button" class="btn ghost" id="catras">‹ Regalos</button><button class="btn csend" type="submit">✉️ Enviar al Polo Norte</button></div></div></form></div></div>`);
+  $("mod").classList.add("carta");
+  $("csig").onclick=()=>{ $("cpa").style.display="none"; $("cpb").style.display=""; };
+  $("catras").onclick=()=>{ $("cpb").style.display="none"; $("cpa").style.display=""; };
+  ["cn","ct","cc"].forEach(id=>{ const el=$(id); el.addEventListener("input",()=>{ chispa(el); }); });
   $("sheet").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{ const r=b.dataset.r; sel.has(r)?sel.delete(r):sel.add(r); b.classList.toggle("on",sel.has(r)); });
   $("sheet").querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{ bueno=b.dataset.b; $("sheet").querySelectorAll("[data-b]").forEach(o=>o.classList.toggle("on",o===b)); });
   $("cf").onsubmit=e=>{ e.preventDefault(); const n=$("cn").value.trim(), d=$("ct").value.trim(); if(n.length<2) return $("ce").textContent="Escribe tu nombre para que Papá Noel sepa quién eres.";
-    if(d.length<3&&!sel.size) return $("ce").textContent="Elige un regalo o escríbele tu deseo.";
-    const regs=[...sel], C=LS.get("vnt_cartas",[]), x=new Date(); C.push({fecha:x.getFullYear()+"-"+p2(x.getMonth()+1)+"-"+p2(x.getDate())+" "+p2(x.getHours())+":"+p2(x.getMinutes()),nombre:n,deseo:d,regalos:regs.join(", "),bueno}); LS.set("vnt_cartas",C);
+    if(d.length<3&&!sel.size) return $("ce").textContent="Elige un regalo o escríbele tu deseo."; const cel=$("cc").value.replace(/\D/g,""); if(cel&&!/^09\d{8}$/.test(cel)) return $("ce").textContent="El celular debe tener 10 dígitos y empezar con 09.";
+    const regs=[...sel], C=LS.get("vnt_cartas",[]), x=new Date(); C.push({fecha:x.getFullYear()+"-"+p2(x.getMonth()+1)+"-"+p2(x.getDate())+" "+p2(x.getHours())+":"+p2(x.getMinutes()),nombre:n,deseo:d,regalos:regs.join(", "),bueno,celular:cel}); LS.set("vnt_cartas",C);
     const fn=esc(n.split(" ")[0]), ico=regs.map(r=>(REGALOS.find(z=>z[1]===r)||["🎁"])[0]).join(" ");
-    openMod(`<div class="cvuela"><div class="sobre">✉️</div></div>`); setTimeout(()=>{ confetti();
+    openMod(`<div class="cvuela"><div class="sobre">✉️</div></div>`); $("mod").classList.add("carta"); setTimeout(()=>{ confetti();
     openMod(`<div class="done cdone"><div class="sphoto"><img src="${A.santar}" alt="Papá Noel feliz"></div><h2>¡Jo, jo, jo! ¡Tu carta llegó al Polo Norte, ${fn}!</h2>
       <div class="cert"><small>CERTIFICADO OFICIAL DEL POLO NORTE</small><b>${fn}</b><span>${bueno&&bueno.indexOf("mejorar")<0?"es un niño o niña muy bueno ⭐":"está en la lista de Papá Noel ⭐"}</span>${ico?`<em>Pidió: ${ico}</em>`:""}<small>Carta nº ${C.length} · Villa Navidad 2026</small></div>
       <p>Papá Noel la leerá con mucho cariño. Visítalo en la <b>Casa de Papá Noel</b>.</p><div class="cbtns"><button class="btn" id="otra">✉️ Escribir otra carta</button><button class="btn ghost" data-santa="1">Horarios de Papá Noel</button></div></div>`);
-    $("otra").onclick=()=>carta(); },1300); }; }
+    $("mod").classList.add("carta"); $("otra").onclick=()=>carta(); },1300); }; }
 const ENCARGADO={"MAD Escuela de Arte":"Manshi","Kid Cut":"María Paz Sánchez","Frágola":"Priscila","La Taberna":"Diego Fernández","Martha Burbano":"Martha Burbano","Nori":"Martín Rodas"};
 const waURL=(txt,num)=>"https://wa.me/"+(num||WA)+"?text="+encodeURIComponent(txt);
 function waFor(x){ const n=String(WA_TALLER[x.quien]||"").replace(/\D/g,"");
@@ -892,7 +911,7 @@ function drawHome(){ hero(); santaStrip(); days(); cats(); list(); step(1);
     const c=document.createElement("div"); c.className="coach"; c.innerHTML=`<div class="cbub">Toca aquí para reservar</div>`+document.querySelector(".hand").outerHTML;
     c.style.left=(r.left-a.left+r.width*.55)+"px"; c.style.top=(r.top-a.top+r.height*.55)+"px"; $("app").appendChild(c); setTimeout(()=>c.remove(),5200); },900); } }
 // ---- MODAL ----
-function openMod(html){ document.querySelectorAll(".coach").forEach(c=>c.remove()); $("sheet").innerHTML=`<div class="grab"></div><button class="x" data-close>×</button>`+html; $("mod").classList.add("on"); $("sheet").scrollTop=0; }
+function openMod(html){ document.querySelectorAll(".coach").forEach(c=>c.remove()); $("mod").classList.remove("carta"); $("sheet").innerHTML=`<div class="grab"></div><button class="x" data-close>×</button>`+html; $("mod").classList.add("on"); $("sheet").scrollTop=0; }
 function closeMod(){ $("mod").classList.remove("on"); }
 function code(x){ const c="ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let s=""; for(let i=0;i<4;i++) s+=c[Math.floor(Math.random()*c.length)]; return "VN"+p2(x.d)+"-"+s; }
 function totalTxt(x,np){ return x.pnum>0?"$"+(x.pnum*np):"Gratis"; }
@@ -997,7 +1016,7 @@ function reporte(){ const R=LS.get("vnt_inscritos",[]), U=LS.get("vnt_uso",{});
   const dia=[["Fecha","Toques","Sesiones","Vistas mapa","Vistas Instagram"],...Object.entries(U).sort().map(([k,x])=>[k,x.toques||0,x.sesiones||0,x.mapa||0,x.ig||0])];
   const hora=[["Fecha","Hora","Toques"]]; Object.entries(U).sort().forEach(([k,x])=>Object.entries(x.horas||{}).sort((a,b)=>a[0]-b[0]).forEach(([h,v])=>hora.push([k,p2(h)+":00",v])));
   const res=[["Tótem de Talleres · Villa Navidad 2026",""],["Desarrollado por","Ecotouch"],["Generado",new Date().toLocaleString("es-EC")],["Registros de cupo",R.length],["Personas inscritas",R.reduce((a,b)=>a+(+b.personas||1),0)],["Toques totales",dia.slice(1).reduce((a,b)=>a+b[1],0)],["Sesiones",dia.slice(1).reduce((a,b)=>a+b[2],0)]];
-  const CA=[["Fecha","Nombre","¿Se portó bien?","Regalos elegidos","Deseo escrito"],...LS.get("vnt_cartas",[]).map(c=>[c.fecha,c.nombre,c.bueno||"",c.regalos||"",c.deseo])]; res.push(["Cartas a Papá Noel",CA.length-1]);
+  const CA=[["Fecha","Nombre","Celular papá/mamá","¿Se portó bien?","Regalos elegidos","Deseo escrito"],...LS.get("vnt_cartas",[]).map(c=>[c.fecha,c.nombre,c.celular||"",c.bueno||"",c.regalos||"",c.deseo])]; res.push(["Cartas a Papá Noel",CA.length-1]);
   return vnXLSX([["Resumen",res],["Cartas a Papá Noel",CA],["Inscripciones",ins],["Por taller",por],["Uso por día",dia],["Uso por hora",hora]]); }
 function vnXLSX(sheets){ const enc=new TextEncoder(), X=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,"");
   const col=i=>{ let s=""; i++; while(i){ const m=(i-1)%26; s=String.fromCharCode(65+m)+s; i=Math.floor((i-1)/26); } return s; };
