@@ -582,6 +582,19 @@ html.lite .orb::before,html.lite .orb::after,html.lite .pring::before,html.lite 
 html.lite #intro *:not(.tapbadge):not(.cta):not(.lock):not(.lock *){animation-iteration-count:1!important}
 html.lite .scr *{box-shadow:none!important;text-shadow:none!important}
 html.lite #snow{opacity:.6}
+.cbuzon{margin:calc(var(--u)*1) auto 0;text-align:center;font-size:calc(var(--u)*1.55);color:#8e2a2e}.cbuzon b{font-size:1.25em}
+.cq{margin:calc(var(--u)*1.6) 0 calc(var(--u)*.7);font:700 calc(var(--u)*1.4) Lexend,sans-serif;letter-spacing:.08em;color:var(--wn)}
+.cbu,.creg{display:grid;gap:calc(var(--u)*.8)}.cbu{grid-template-columns:repeat(3,1fr)}.creg{grid-template-columns:repeat(4,1fr)}
+.cbu button,.creg button{border:1px solid #d9caa3;background:#fff;color:#2a1b14;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*.9) calc(var(--u)*.4);font:600 calc(var(--u)*1.35) Lexend,sans-serif;line-height:1.2;transition:transform .15s,background .2s}
+.creg button{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.3)}.creg i{font-style:normal;font-size:calc(var(--u)*3.2);line-height:1}
+.cbu button.on,.creg button.on{background:#1f6a3c;color:#fff;border-color:#1f6a3c;transform:scale(1.05)}
+.csend{width:100%;margin-top:calc(var(--u)*1.4);font-size:calc(var(--u)*2.2)}
+.cvuela{height:calc(var(--u)*40);display:flex;align-items:center;justify-content:center}.sobre{font-size:calc(var(--u)*16);animation:vuela 1.3s cubic-bezier(.5,0,.6,1) forwards}
+@keyframes vuela{0%{transform:scale(.6) rotate(-8deg);opacity:0}25%{transform:scale(1.1) rotate(4deg);opacity:1}100%{transform:translate(calc(var(--u)*30),calc(var(--u)*-60)) scale(.2) rotate(30deg);opacity:0}}
+.cert{margin:calc(var(--u)*1.8) auto calc(var(--u)*1.4);max-width:calc(var(--u)*44);padding:calc(var(--u)*1.6) calc(var(--u)*2);border-radius:calc(var(--u)*1.6);background:linear-gradient(160deg,#fff8e6,#f3e3bb);color:#2a1b14;box-shadow:0 0 0 calc(var(--u)*.3) #e0b84f,0 0 0 calc(var(--u)*.55) #fff8e6,0 0 0 calc(var(--u)*.7) #e0b84f;display:flex;flex-direction:column;gap:calc(var(--u)*.4);text-align:center}
+.cert small{font:700 calc(var(--u)*1.1) Lexend,sans-serif;letter-spacing:.16em;color:#8e2a2e}.cert b{font-family:Gloock,Georgia,serif;font-weight:400;font-size:calc(var(--u)*4);color:#0f1a45}.cert span{font-size:calc(var(--u)*1.8)}.cert em{font-style:normal;font-size:calc(var(--u)*2.6)}
+.cbtns{display:flex;gap:calc(var(--u)*1);justify-content:center;flex-wrap:wrap;margin-top:calc(var(--u)*1.6)}
+.lcarta{display:inline-block;margin-top:calc(var(--u)*.6);padding:calc(var(--u)*.35) calc(var(--u)*1.2);border-radius:calc(var(--u)*9);background:#8e2a2e;color:#fff4dc;font:600 calc(var(--u)*1.35) Lexend,sans-serif;animation:lc 2.4s ease-in-out infinite}@keyframes lc{50%{transform:scale(1.05)}}
 </style>
 
 </head>
@@ -652,7 +665,7 @@ const A={santar:"data:image/webp;base64,UklGRnaqAABXRUJQVlA4IGqqAAAwugOdASogAyAD
 /* ===== VIDEOS EN MODO ESPERA (editable) =====
    Se reproducen solos cuando nadie toca el tótem. Cada:  primero a los X s sin uso, luego cada Y s. */
 const ONLINE=/^https?:/.test(location.protocol), VNET=["https://cdn.jsdelivr.net/gh/comusebastian-blip/villanavidad.ec.totem.ecotouch@3c35d2a2fee092067d241c4aaf98c0450141263b/videos/","https://raw.githubusercontent.com/comusebastian-blip/villanavidad.ec.totem.ecotouch/3c35d2a2fee092067d241c4aaf98c0450141263b/videos/"], VBASE=ONLINE?VNET:["videos/",...VNET];
-const PROMOS=[{f:"talleres-diarios.mp4",ini:.1,fin:20.15,nombre:"Talleres de la Villa",cta:"Toca y reserva tu taller"},{f:"avant-ballet.mp4",fin:8.9,nombre:"Avant Estudio · Ballet"},{f:"santa-lite.mp4",ini:.22,nombre:"Papá Noel",marca:2},{f:"avant-estudio.mp4",fin:15.5,nombre:"Avant Estudio"},{f:"acrobacia-avant2.mp4",fin:13.1,nombre:"Avant Estudio · Danza aérea"}], PROMO_IDLE=12, PROMO_CADA=20;
+const PROMOS=[{f:"talleres-diarios.mp4",ini:.1,fin:20.15,nombre:"Talleres de la Villa",cta:"Toca y reserva tu taller"},{f:"avant-ballet.mp4",fin:8.9,nombre:"Avant Estudio · Ballet"},{f:"santa-lite.mp4",ini:.22,nombre:"Papá Noel",marca:2,go:"carta",cta:"Toca y escríbele a Papá Noel ✉️"},{f:"avant-estudio.mp4",fin:15.5,nombre:"Avant Estudio"},{f:"acrobacia-avant2.mp4",fin:13.1,nombre:"Avant Estudio · Danza aérea"}], PROMO_IDLE=12, PROMO_CADA=20;
 const IG="@villanavidad.ec", PIN="2026", IDLE=45;
 const WA="593983091178", WA_TXT="098 309 1178";
 const WA2_TXT="";
@@ -698,14 +711,26 @@ function santaSnow(){ clearInterval(snowT); const sh=$("sheet"); const box=docum
       setTimeout(()=>f.remove(),400); };
     box.appendChild(f); setTimeout(()=>f.remove(),9500); };
   for(let i=0;i<6;i++) setTimeout(mk,i*250); snowT=setInterval(mk,700); }
-function carta(){ USO.inc("carta"); clearInterval(snowT);
-  openMod(`<div class="cart"><div class="cpaper"><img class="cs" src="${A.santaf}" alt=""><h2>Querido Papá Noel</h2>
+const REGALOS=[["🧸","Un peluche"],["🚲","Una bici"],["🎮","Un videojuego"],["⚽","Una pelota"],["🎨","Cosas de arte"],["📚","Libros"],["🪀","Juguetes"],["👗","Ropa bonita"],["🐶","Una mascota"],["🧩","Juegos de mesa"],["💖","Amor para mi familia"],["🌎","Paz en el mundo"]];
+function cartasHoy(){ const k=new Date(), d=k.getFullYear()+"-"+p2(k.getMonth()+1)+"-"+p2(k.getDate()); const C=LS.get("vnt_cartas",[]); return {hoy:C.filter(c=>(c.fecha||"").startsWith(d)).length, total:C.length}; }
+function carta(){ USO.inc("carta"); clearInterval(snowT); const N=cartasHoy(); const sel=new Set(); let bueno="";
+  openMod(`<div class="cart"><div class="cpaper"><img class="cs" src="${A.santaf}" alt=""><div class="cbuzon">📬 ${N.total>0?(N.total===1?"¡Ya hay <b>1</b> carta en el buzón mágico!":`¡Ya van <b>${N.total}</b> cartas en el buzón mágico!`):"¡Sé el primero en escribirle!"}</div><h2>Querido Papá Noel</h2>
     <form class="f" id="cf" autocomplete="off"><label>TU NOMBRE<input type="text" id="cn" maxlength="30" placeholder="¿Cómo te llamas?"></label>
-    <label>ESTA NAVIDAD DESEO…<textarea id="ct" maxlength="240" rows="4" placeholder="Escribe aquí tu deseo"></textarea></label>
-    <div class="err" id="ce"></div><button class="btn" type="submit">Enviar mi carta ✨</button></form></div></div>`);
-  $("cf").onsubmit=e=>{ e.preventDefault(); const n=$("cn").value.trim(), d=$("ct").value.trim(); if(n.length<2) return $("ce").textContent="Escribe tu nombre."; if(d.length<3) return $("ce").textContent="Cuéntale tu deseo a Papá Noel.";
-    const C=LS.get("vnt_cartas",[]), x=new Date(); C.push({fecha:x.getFullYear()+"-"+p2(x.getMonth()+1)+"-"+p2(x.getDate())+" "+p2(x.getHours())+":"+p2(x.getMinutes()),nombre:n,deseo:d}); LS.set("vnt_cartas",C); confetti();
-    openMod(`<div class="done"><div class="sphoto"><img src="${A.santar}" alt="Papá Noel feliz"></div><h2>¡Jo, jo, jo! Tu carta llegó al Polo Norte, ${esc(n.split(" ")[0])}!</h2><p>Papá Noel la leerá con mucho cariño.<br>Visítalo en la <b>Casa de Papá Noel</b>.</p><div style="margin-top:calc(var(--u)*2)"><button class="btn" data-santa="1">Ver horarios de Papá Noel</button></div></div>`); }; }
+    <div class="cq">¿Te portaste bien este año?</div><div class="cbu"><button type="button" data-b="⭐ ¡Muy bien!">⭐ ¡Muy bien!</button><button type="button" data-b="😇 Casi siempre">😇 Casi siempre</button><button type="button" data-b="🙈 Voy a mejorar">🙈 Voy a mejorar</button></div>
+    <div class="cq">Toca lo que quieres pedir 🎁</div><div class="creg">${REGALOS.map(r=>`<button type="button" data-r="${r[1]}"><i>${r[0]}</i>${r[1]}</button>`).join("")}</div>
+    <label>ESCRÍBELE TU DESEO <small style="opacity:.6;letter-spacing:0">(opcional si elegiste regalos)</small><textarea id="ct" maxlength="240" rows="3" placeholder="Querido Papá Noel, este año quiero…"></textarea></label>
+    <div class="err" id="ce"></div><button class="btn csend" type="submit">✉️ Enviar mi carta al Polo Norte</button></form></div></div>`);
+  $("sheet").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{ const r=b.dataset.r; sel.has(r)?sel.delete(r):sel.add(r); b.classList.toggle("on",sel.has(r)); });
+  $("sheet").querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{ bueno=b.dataset.b; $("sheet").querySelectorAll("[data-b]").forEach(o=>o.classList.toggle("on",o===b)); });
+  $("cf").onsubmit=e=>{ e.preventDefault(); const n=$("cn").value.trim(), d=$("ct").value.trim(); if(n.length<2) return $("ce").textContent="Escribe tu nombre para que Papá Noel sepa quién eres.";
+    if(d.length<3&&!sel.size) return $("ce").textContent="Elige un regalo o escríbele tu deseo.";
+    const regs=[...sel], C=LS.get("vnt_cartas",[]), x=new Date(); C.push({fecha:x.getFullYear()+"-"+p2(x.getMonth()+1)+"-"+p2(x.getDate())+" "+p2(x.getHours())+":"+p2(x.getMinutes()),nombre:n,deseo:d,regalos:regs.join(", "),bueno}); LS.set("vnt_cartas",C);
+    const fn=esc(n.split(" ")[0]), ico=regs.map(r=>(REGALOS.find(z=>z[1]===r)||["🎁"])[0]).join(" ");
+    openMod(`<div class="cvuela"><div class="sobre">✉️</div></div>`); setTimeout(()=>{ confetti();
+    openMod(`<div class="done cdone"><div class="sphoto"><img src="${A.santar}" alt="Papá Noel feliz"></div><h2>¡Jo, jo, jo! ¡Tu carta llegó al Polo Norte, ${fn}!</h2>
+      <div class="cert"><small>CERTIFICADO OFICIAL DEL POLO NORTE</small><b>${fn}</b><span>${bueno&&bueno.indexOf("mejorar")<0?"es un niño o niña muy bueno ⭐":"está en la lista de Papá Noel ⭐"}</span>${ico?`<em>Pidió: ${ico}</em>`:""}<small>Carta nº ${C.length} · Villa Navidad 2026</small></div>
+      <p>Papá Noel la leerá con mucho cariño. Visítalo en la <b>Casa de Papá Noel</b>.</p><div class="cbtns"><button class="btn" id="otra">✉️ Escribir otra carta</button><button class="btn ghost" data-santa="1">Horarios de Papá Noel</button></div></div>`);
+    $("otra").onclick=()=>carta(); },1300); }; }
 const ENCARGADO={"MAD Escuela de Arte":"Manshi","Kid Cut":"María Paz Sánchez","Frágola":"Priscila","La Taberna":"Diego Fernández","Martha Burbano":"Martha Burbano","Nori":"Martín Rodas"};
 const waURL=(txt,num)=>"https://wa.me/"+(num||WA)+"?text="+encodeURIComponent(txt);
 function waFor(x){ const n=String(WA_TALLER[x.quien]||"").replace(/\D/g,"");
@@ -802,7 +827,7 @@ function lock(){ const n=new Date(), x=nextT(n), el=$("lock");
   if(slot===2&&santaNow()&&santaNow().st==="on") slot=3;
   if(slot===2){ const g=T.find(y=>y.precio==="Gratis"&&state(y,n)!=="past");
     if(g){ const gd=at(g.d,g.h); sk("s2"+g.id); el.innerHTML=`<small>SIN COSTO · ${curDay(n)===g.d?"HOY":WD[gd.getDay()].toUpperCase()+" "+g.d+" DIC"} · ${g.hs}</small><div class="big">Gratis</div><b><strong>${esc(g.nombre)}</strong> · ${esc(g.quien)}</b><span class="lp">📍 ${esc(g.lugar)}</span>`; return; } }
-  if(slot===3&&santaNow()){ const s=santaNow(), dt=new Date(2026,11,s.d); sk("s3s"+s.st); el.innerHTML=`<div class="lsrow"><img class="lsanta" src="${A.santaf}" alt="Papá Noel"><div class="lstx"><small>${s.st==="on"?"PAPÁ NOEL ESTÁ AHORA":"SANTA TE ESPERA"}</small><div class="big sm">${s.st==="on"?"¡Ven a verlo!":(s.st==="today"?"Hoy ":WD3[dt.getDay()]+" "+s.d+" · ")+s.r[0]}</div><b>${s.st==="on"?"Hasta las "+s.r[1]:"De "+s.r[0]+" a "+s.r[1]}</b><span class="lp">📍 Casa de Papá Noel</span></div></div>`; return; }
+  if(slot===3&&santaNow()){ const s=santaNow(), dt=new Date(2026,11,s.d); sk("s3s"+s.st); el.innerHTML=`<div class="lsrow"><img class="lsanta" src="${A.santaf}" alt="Papá Noel"><div class="lstx"><small>${s.st==="on"?"PAPÁ NOEL ESTÁ AHORA":"SANTA TE ESPERA"}</small><div class="big sm">${s.st==="on"?"¡Ven a verlo!":(s.st==="today"?"Hoy ":WD3[dt.getDay()]+" "+s.d+" · ")+s.r[0]}</div><b>${s.st==="on"?"Hasta las "+s.r[1]:"De "+s.r[0]+" a "+s.r[1]}</b><span class="lcarta">✉️ Escríbele tu carta</span></div></div>`; return; }
   if(slot===3){ sk("s3"); el.innerHTML=`<small>¿NO SABES CUÁL ELEGIR?</small><div class="big sm">Tu taller ideal</div><b>Respóndeme <strong>2 preguntas</strong> y te recomiendo</b><span class="lp">✨ toca abajo y descúbrelo</span>`; return; }
   const top=(st==="now"?"AHORA · "+x.lugar.toUpperCase():(hoy?"HOY":WD[dt.getDay()].toUpperCase()+" "+x.d+" DIC")+" · "+x.h);
   const big=st==="now"?p2(n.getHours())+":"+p2(n.getMinutes()):cd(dt);
@@ -965,7 +990,7 @@ function reporte(){ const R=LS.get("vnt_inscritos",[]), U=LS.get("vnt_uso",{});
   const dia=[["Fecha","Toques","Sesiones","Vistas mapa","Vistas Instagram"],...Object.entries(U).sort().map(([k,x])=>[k,x.toques||0,x.sesiones||0,x.mapa||0,x.ig||0])];
   const hora=[["Fecha","Hora","Toques"]]; Object.entries(U).sort().forEach(([k,x])=>Object.entries(x.horas||{}).sort((a,b)=>a[0]-b[0]).forEach(([h,v])=>hora.push([k,p2(h)+":00",v])));
   const res=[["Tótem de Talleres · Villa Navidad 2026",""],["Desarrollado por","Ecotouch"],["Generado",new Date().toLocaleString("es-EC")],["Registros de cupo",R.length],["Personas inscritas",R.reduce((a,b)=>a+(+b.personas||1),0)],["Toques totales",dia.slice(1).reduce((a,b)=>a+b[1],0)],["Sesiones",dia.slice(1).reduce((a,b)=>a+b[2],0)]];
-  const CA=[["Fecha","Nombre","Deseo"],...LS.get("vnt_cartas",[]).map(c=>[c.fecha,c.nombre,c.deseo])]; res.push(["Cartas a Papá Noel",CA.length-1]);
+  const CA=[["Fecha","Nombre","¿Se portó bien?","Regalos elegidos","Deseo escrito"],...LS.get("vnt_cartas",[]).map(c=>[c.fecha,c.nombre,c.bueno||"",c.regalos||"",c.deseo])]; res.push(["Cartas a Papá Noel",CA.length-1]);
   return vnXLSX([["Resumen",res],["Cartas a Papá Noel",CA],["Inscripciones",ins],["Por taller",por],["Uso por día",dia],["Uso por hora",hora]]); }
 function vnXLSX(sheets){ const enc=new TextEncoder(), X=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,"");
   const col=i=>{ let s=""; i++; while(i){ const m=(i-1)%26; s=String.fromCharCode(65+m)+s; i=Math.floor((i-1)/26); } return s; };
@@ -3291,7 +3316,7 @@ function show(id){ document.querySelectorAll(".scr").forEach(s=>s.classList.togg
 ["keydown","input","focusin"].forEach(ev=>document.addEventListener(ev,()=>{idle=0;},true));
 document.addEventListener("pointerdown",e=>{ idle=0; USO.inc("toques"); USO.inc("hora"); if($("intro").classList.contains("on")) spark(e.clientX,e.clientY); },true);
 $("intro").addEventListener("click",e=>{ const f=e.target.closest("#disc"), xc=e.target.closest("#xcard"), lk=e.target.closest("#lock"); if(lk){ const n=new Date(), k=lk.dataset.k||"", sl=Math.floor(Date.now()/7000)%4, nx=nextT(n); USO.inc("lock_toque");
-    if(sl===3&&k.startsWith("s3s")){ setTimeout(()=>{ show("home"); setTimeout(santaMod,350); },250); return; }
+    if(sl===3&&k.startsWith("s3s")){ USO.inc("carta_desde_inicio"); setTimeout(()=>{ show("home"); setTimeout(carta,350); },250); return; }
     if(sl===2&&k.startsWith("s2")){ const id=k.slice(2); setTimeout(()=>{ show("home"); setTimeout(()=>reserva(id),350); },250); return; }
     if(sl===0&&nx){ setTimeout(()=>{ show("home"); setTimeout(()=>reserva(nx.id),350); },250); return; } }
   if(xc&&xc.dataset.id){ USO.inc("xcard_toque"); setTimeout(()=>{ show("home"); setTimeout(()=>reserva(xc.dataset.id),350); },300); return; } setTimeout(()=>{ show("home"); if(f){ USO.inc("finder_intro"); setTimeout(()=>finder(),350); } },420); });
@@ -3335,7 +3360,7 @@ function promoStart(){ if(!PROMOS.length) return; let p=null;
   v.ontimeupdate=()=>{ const fin=Math.min(p.fin||1e9,v.duration||1e9); if(v.duration) $("pbar").style.width=Math.min(100,v.currentTime/fin*100)+"%"; if(v.duration&&!v._f&&fin-v.currentTime<.95){ v._f=1; promoEnd(); } }; v.onended=()=>promoEnd(); v.onerror=()=>{ if(p.k<VBASE.length-1){ p.k++; v.src=VBASE[p.k]+p.f; const q=v.play(); if(q&&q.catch) q.catch(()=>{}); } else promoEnd(); }; }
 let pT=0;
 function promoEnd(home){ if(!pOn) return; pOn=false; pLast=Date.now(); idle=0; const v=$("pv"); $("promo").classList.add("out"); $("promo").classList.remove("on"); clearTimeout(pT); pT=setTimeout(()=>{ try{v.pause();}catch(e){} v.classList.remove("vis"); $("promo").classList.remove("out"); },1000); if(home) show("home"); }
-$("promo").addEventListener("pointerdown",e=>{ e.stopPropagation(); USO.inc("video_toque"); promoEnd(true); });
+$("promo").addEventListener("pointerdown",e=>{ e.stopPropagation(); USO.inc("video_toque"); const pc=PROMOS[(pIdx-1+PROMOS.length)%PROMOS.length]; promoEnd(true); if(pc&&pc.go==="carta") setTimeout(carta,450); });
 setInterval(()=>{ if(pOn||$("mod").classList.contains("on")) return; const inI=$("intro").classList.contains("on"), inH=$("home").classList.contains("on");
   if(inI&&idle>=PROMO_IDLE&&Date.now()-pLast>PROMO_CADA*1000) return promoStart();
   if(inH&&idle>=20&&Date.now()-pLast>PROMO_CADA*1000){ show("intro"); idle=PROMO_IDLE; pLast=0; promoStart(); } },1000);
