@@ -736,16 +736,16 @@ function chispa(el){ const w=el.closest(".cmagic")||el.parentElement; el.classLi
     $("sheet").appendChild(s); setTimeout(()=>s.remove(),1100); } }
 function carta(){ USO.inc("carta"); clearInterval(snowT); const N=cartasHoy(); const sel=new Set(); let bueno="";
   openMod(`<div class="cart"><div class="cpaper"><img class="cs" src="${A.santaf}" alt=""><div class="cbuzon">📬 ${N.total>0?(N.total===1?"¡Ya hay <b>1</b> carta en el buzón mágico!":`¡Ya van <b>${N.total}</b> cartas en el buzón mágico!`):"¡Sé el primero en escribirle!"}</div><h2>Querido Papá Noel</h2>
-    <form class="f" id="cf" autocomplete="off"><div class="cpaso" id="cpa">
-    <div class="cq">1 · Toca lo que quieres pedir 🎁</div><div class="creg">${REGALOS.map(r=>`<button type="button" data-r="${r[1]}"><i>${r[0]}</i>${r[1]}</button>`).join("")}</div>
-    <div class="cq">¿Te portaste bien este año?</div><div class="cbu"><button type="button" data-b="⭐ ¡Muy bien!">⭐ ¡Muy bien!</button><button type="button" data-b="😇 Casi siempre">😇 Casi siempre</button><button type="button" data-b="🙈 Voy a mejorar">🙈 Voy a mejorar</button></div><button type="button" class="btn csend" id="csig">Siguiente ✨</button></div><div class="cpaso" id="cpb" style="display:none"><div class="cq">2 · Firma tu carta ✍️</div>
+    <form class="f" id="cf" autocomplete="off"><div class="cpaso" id="cpa"><div class="cq">1 · Escríbele a Papá Noel ✍️</div>
     <div class="crow"><label class="cnl">TU NOMBRE<input type="text" id="cn" maxlength="30" placeholder="¿Cómo te llamas?"></label><label class="cnl">CELULAR PAPÁ/MAMÁ<input type="tel" id="cc" maxlength="10" inputmode="numeric" placeholder="Opcional · 09…"></label></div>
-    <label class="cnl">ESCRÍBELE A PAPÁ NOEL ✨<span class="cmagic"><textarea id="ct" maxlength="240" rows="2" placeholder="Querido Papá Noel, este año quiero…"></textarea></span></label>
-    <div class="err" id="ce"></div><div class="cfin"><button type="button" class="btn ghost" id="catras">‹ Regalos</button><button class="btn csend" type="submit">✉️ Enviar al Polo Norte</button></div></div></form></div></div>`);
+    <label class="cnl">TU CARTA ✨<span class="cmagic"><textarea id="ct" maxlength="240" rows="3" placeholder="Querido Papá Noel, este año quiero…"></textarea></span></label>
+    <div class="err" id="ce1"></div><button type="button" class="btn csend" id="csig">Siguiente: elegir mi regalo 🎁</button></div><div class="cpaso" id="cpb" style="display:none">
+    <div class="cq">2 · Ahora elige tu regalo 🎁</div><div class="creg">${REGALOS.map(r=>`<button type="button" data-r="${r[1]}"><i>${r[0]}</i>${r[1]}</button>`).join("")}</div>
+    <div class="cq">¿Te portaste bien este año?</div><div class="cbu"><button type="button" data-b="⭐ ¡Muy bien!">⭐ ¡Muy bien!</button><button type="button" data-b="😇 Casi siempre">😇 Casi siempre</button><button type="button" data-b="🙈 Voy a mejorar">🙈 Voy a mejorar</button></div><div class="err" id="ce"></div><div class="cfin"><button type="button" class="btn ghost" id="catras">‹ Mi carta</button><button class="btn csend" type="submit">✉️ Enviar al Polo Norte</button></div></div></form></div></div>`);
   $("mod").classList.add("carta");
-  $("csig").onclick=()=>{ $("cpa").style.display="none"; $("cpb").style.display=""; };
+  $("csig").onclick=()=>{ if($("cn").value.trim().length<2){ $("ce1").textContent="Escribe tu nombre para que Papá Noel sepa quién eres."; return; } $("ce1").textContent=""; $("cpa").style.display="none"; $("cpb").style.display=""; };
   $("catras").onclick=()=>{ $("cpb").style.display="none"; $("cpa").style.display=""; };
-  ["cn","ct","cc"].forEach(id=>{ const el=$(id); el.addEventListener("input",()=>{ chispa(el); }); });
+  ["cn","ct","cc"].forEach(id=>{ const el=$(id); el.addEventListener("input",()=>{ chispa(el); if($("ce1")) $("ce1").textContent=""; }); });
   $("sheet").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{ const r=b.dataset.r; sel.has(r)?sel.delete(r):sel.add(r); b.classList.toggle("on",sel.has(r)); });
   $("sheet").querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{ bueno=b.dataset.b; $("sheet").querySelectorAll("[data-b]").forEach(o=>o.classList.toggle("on",o===b)); });
   $("cf").onsubmit=e=>{ e.preventDefault(); const n=$("cn").value.trim(), d=$("ct").value.trim(); if(n.length<2) return $("ce").textContent="Escribe tu nombre para que Papá Noel sepa quién eres.";
