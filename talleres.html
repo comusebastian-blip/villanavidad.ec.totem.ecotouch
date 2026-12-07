@@ -3323,6 +3323,9 @@ async function vPrep(){ if(vBusy||!ONLINE||!("caches" in window)) return; vBusy=
     if(!r){ for(const b of VNET){ try{ const n=await fetch(b+p.f); if(n.ok){ const bl=await n.blob(); if(bl.size>50000){ await c.put("/__vid/"+p.f,new Response(bl,{headers:{"Content-Type":"video/mp4"}})); r=new Response(bl); break; } } }catch(e){} } }
     if(r){ const bl=await r.blob(); VB[p.f]=URL.createObjectURL(bl.type?bl:new Blob([bl],{type:"video/mp4"})); } } }catch(e){} vBusy=false; }
 setTimeout(vPrep,4000);
+/* vista previa: abrir la página con #video=2 reproduce ese video apenas esté listo */
+(function(){ const m=/video=(\d+)/.exec(location.hash||""); if(!m) return; const i=Math.max(0,Math.min(PROMOS.length-1,+m[1]-1)); let n=0;
+  const iv=setInterval(()=>{ n++; if(!ONLINE||VB[PROMOS[i].f]||n>90){ clearInterval(iv); show("intro"); pIdx=i; promoStart(); } },1000); })();
 /* modo liviano automático si el equipo va lento */
 (function(){ let n=0,t0=0; function f(ts){ if(!t0) t0=ts; n++; if(ts-t0<4000) requestAnimationFrame(f); else { const fps=n*1000/(ts-t0); try{localStorage.setItem("vnt_fps",fps.toFixed(0))}catch(e){} if(fps<40||localStorage.getItem("vnt_lite")==="1") document.documentElement.classList.add("lite"); } } setTimeout(()=>requestAnimationFrame(f),2500); })(); setInterval(()=>{ if(PROMOS.some(p=>!VB[p.f])) vPrep(); },180000);
 function promoStart(){ if(!PROMOS.length) return; let p=null;
