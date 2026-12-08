@@ -640,20 +640,22 @@ body.mabierto .fall .fl{animation-play-state:paused!important}
 .k5rain i{position:absolute;top:calc(var(--u)*-4);font:400 calc(var(--u)*2) Gloock,Georgia,serif;font-style:normal;color:#f3cf7a;opacity:.55;text-shadow:0 calc(var(--u)*.2) calc(var(--u)*.6) #0006;animation:k5c linear infinite;will-change:transform}
 .k5rain i:nth-child(3n){color:#fff4dc}.k5rain i:nth-child(4n){color:#ff8a7a}
 @keyframes k5c{0%{transform:translateY(-10%) rotate(var(--r))}100%{transform:translateY(calc(var(--u)*60)) rotate(calc(var(--r) * -1))}}
-.k5b{position:relative;overflow:hidden;margin-top:calc(var(--u)*1.6);border-radius:calc(var(--u)*2);background:linear-gradient(120deg,#1f4d36,#173d2b 60%,#2a5c40);border:2px solid #f3cf7a;box-shadow:0 0 calc(var(--u)*1.6) #f3cf7a44;cursor:pointer}
-.k5b .k5rain i{animation-name:k5b;font-size:calc(var(--u)*2.2)}@keyframes k5b{0%{transform:translateY(calc(var(--u)*-2)) rotate(var(--r))}100%{transform:translateY(calc(var(--u)*14)) rotate(calc(var(--r) * -1))}}
+.k5b{position:relative;overflow:hidden;margin-top:calc(var(--u)*1.6);border-radius:calc(var(--u)*2);background:linear-gradient(120deg,#16205a,#0f1846);border:2px solid #c8333acc;box-shadow:0 0 calc(var(--u)*1.2) #c8333a40;cursor:pointer}.k5b .k5in small{color:#7fd6a0}
+.k5b .k5rain i{animation-name:k5b;font-size:calc(var(--u)*2);opacity:.3}@keyframes k5b{0%{transform:translateY(calc(var(--u)*-2)) rotate(var(--r))}100%{transform:translateY(calc(var(--u)*14)) rotate(calc(var(--r) * -1))}}
 .k5in{position:relative;z-index:1;display:flex;align-items:center;gap:calc(var(--u)*1.4);padding:calc(var(--u)*1.4) calc(var(--u)*1.8)}
 .k5r{font-size:calc(var(--u)*4.4);animation:k5run 1.2s ease-in-out infinite}@keyframes k5run{50%{transform:translateX(calc(var(--u)*.5)) rotate(-6deg)}}
 .k5in div{flex:1;display:flex;flex-direction:column;gap:calc(var(--u)*.2)}.k5in small{font:700 calc(var(--u)*1.2) Lexend,sans-serif;letter-spacing:.14em;color:#f3cf7a}.k5in b{font-family:Gloock,Georgia,serif;font-weight:400;font-size:calc(var(--u)*3.2);color:#fff4dc;line-height:1}.k5in span{font-size:calc(var(--u)*1.45);color:#e9e3cf}
 .k5in em{font-style:normal;font:700 calc(var(--u)*1.7) Lexend,sans-serif;background:#f3cf7a;color:#173d2b;border-radius:calc(var(--u)*9);padding:calc(var(--u)*.7) calc(var(--u)*1.6);white-space:nowrap}
-.mod.k5mod .sheet{background:linear-gradient(180deg,#1f4d36f5,#123024f5);border-top:2px solid #f3cf7a}
-.k5m{position:relative}.k5m>*:not(.k5rain){position:relative;z-index:1}.k5m h2{color:#fff4dc}.mod.k5mod .meta{color:#e9e3cf}
+
+.k5m{position:relative}.k5m>*:not(.k5rain){position:relative;z-index:1}
 .k5post{margin-top:calc(var(--u)*4.4);height:calc(var(--u)*34);border-radius:calc(var(--u)*1.6);overflow:hidden;box-shadow:0 0 0 calc(var(--u)*.25) #f3cf7a,0 calc(var(--u)*1) calc(var(--u)*3) #0008}.k5post img{width:100%;height:100%;object-fit:cover;object-position:top}
 .k5cd{display:inline-block;margin:calc(var(--u)*1.4) 0 calc(var(--u)*.4);padding:calc(var(--u)*.4) calc(var(--u)*1.4);border-radius:calc(var(--u)*9);background:#c8333a;color:#fff;font:700 calc(var(--u)*1.35) Lexend,sans-serif;letter-spacing:.12em}
 .k5gift{display:grid;gap:calc(var(--u)*.6);margin:calc(var(--u)*1.2) 0;padding:calc(var(--u)*1.2) calc(var(--u)*1.4);border-radius:calc(var(--u)*1.4);background:#fff4dc;color:#173d2b;font-size:calc(var(--u)*1.7)}
-.k5org{margin-top:calc(var(--u)*1.2);text-align:center;font-size:calc(var(--u)*1.3);color:#e9e3cfaa}
+.k5org{margin-top:calc(var(--u)*1.2);text-align:center;font-size:calc(var(--u)*1.3);opacity:.7}
 .k5if{height:calc(var(--u)*60);border-radius:calc(var(--u)*1.4);overflow:hidden;background:#fff;margin:calc(var(--u)*1) 0}.k5if iframe{width:100%;height:100%;border:0}
 .k5row{background:#1f6a3c22!important}.k5row b{color:#1f6a3c}
+.k5tl .tm{color:#1f6a3c}.k5pill{display:inline-block;margin-top:calc(var(--u)*.5);padding:calc(var(--u)*.3) calc(var(--u)*1);border-radius:calc(var(--u)*9);background:#1f6a3c;color:#fff;font:600 calc(var(--u)*1.15) Lexend,sans-serif;letter-spacing:.02em}
+.k5tl .pr b{font-size:calc(var(--u)*1.9)}
 </style>
 
 </head>
@@ -950,7 +952,12 @@ function list(){ const n=new Date(), el=$("list");
     return `<div class="tl pc ${st}" data-t="${esc(x.id)}" style="--c:${x.c};--p:${PL(x).c};--d:${i*.9}s;animation-delay:${i*.06}s">
     <div class="tm">${selCat==="all"?"":`<small>${WD3[dt.getDay()]} ${x.d}</small>`}${x.tbd?'<span class="tbd">Hora por confirmar</span>':x.hs}</div>
     <div class="tx"><b>${esc(x.nombre)}</b><span>con ${lg(x.quien)}${esc(x.quien)}${x.fam?" · <em class=\"fm\">en familia</em>":""}</span>${pill(x)}</div>
-    <div class="pr"><small>PRECIO</small><b class="${x.precio==="Gratis"?"g":""}">${esc(x.precio)}</b><i>${st==="past"?"Terminó":st==="now"?"Ahora":q===0?"Agotado":"Reservar ›"}</i></div></div>`; }).join(""); }
+    <div class="pr"><small>PRECIO</small><b class="${x.precio==="Gratis"?"g":""}">${esc(x.precio)}</b><i>${st==="past"?"Terminó":st==="now"?"Ahora":q===0?"Agotado":"Reservar ›"}</i></div></div>`; }).join("");
+  if(selCat==="all"&&selDay===10&&selPlace==="all"){ const fin=Date.now()>K5.fin, card=`<div class="tl pc k5tl${fin?" past":""}" data-k5="1" style="--c:#1f6a3c;--p:#1f6a3c">
+    <div class="tm">18:30</div><div class="tx"><b>🏃 5K Villa Navidad</b><span>con The Runners Society · Media Maratón de Cuenca</span><span class="k5pill">CARRERA · Ritmos 5:30 y 6:30 min/km · 🧇 waffle Healthy Fresh</span></div>
+    <div class="pr"><small>INSCRIPCIÓN</small><b>Formulario</b><i>${fin?"Terminó":"Inscribirme ›"}</i></div></div>`;
+    const tls=[...el.querySelectorAll(".tl")], after=tls.find(c=>{ const x=T.find(z=>z.id===c.dataset.t); return x&&x.hs>"18:30"; });
+    if(after) after.insertAdjacentHTML("beforebegin",card); else el.insertAdjacentHTML("beforeend",card); } }
 function step(k){ document.querySelectorAll("#steps .st").forEach(s=>{ const n=+s.dataset.s; s.classList.toggle("ok",n<k); s.classList.toggle("on",n===k); }); }
 let coached=0;
 function drawHome(){ hero(); santaStrip(); days(); cats(); list(); step(1);
@@ -976,7 +983,7 @@ const K5={form:"https://docs.google.com/forms/d/e/1FAIpQLSdEpqH5dRq2XgJ6ZRsVKVgQ
 function k5Lluvia(n){ let h=""; for(let i=0;i<n;i++){ const x=Math.random()*94, d=6+Math.random()*7, dl=-Math.random()*d, s=1.6+Math.random()*2.4, r=(Math.random()*50-25)|0; h+=`<i style="left:${x.toFixed(1)}%;font-size:${s.toFixed(1)}u;animation-duration:${d.toFixed(1)}s;animation-delay:${dl.toFixed(1)}s;--r:${r}deg">5K</i>`; } return `<div class="k5rain" aria-hidden="true">${h}</div>`; }
 function k5Falta(){ const ms=K5.ini-Date.now(); if(ms<=0) return Date.now()<K5.fin?"¡ES HOY · AHORA!":"FINALIZADA"; const d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5), m=Math.floor(ms%36e5/6e4); return d>0?`FALTAN ${d} DÍA${d>1?"S":""} ${h} H`:(h>0?`HOY · FALTAN ${h} H ${m} MIN`:`¡EN ${m} MIN!`); }
 function k5Banner(){ const el=$("k5b"); if(!el) return; if(Date.now()>K5.fin){ el.style.display="none"; return; } el.style.display="";
-  el.innerHTML=k5Lluvia(9)+`<div class="k5in"><span class="k5r">🏃</span><div><small>${k5Falta()}</small><b>5K Villa Navidad</b><span>Jueves 10 dic · 18:30 · ¡La carrera más mágica del año!</span></div><em>Inscríbete ›</em></div>`; }
+  el.innerHTML=k5Lluvia(6)+`<div class="k5in"><span class="k5r">🏃</span><div><small>${k5Falta()}</small><b>5K Villa Navidad</b><span>Jueves 10 dic · 18:30 · ¡La carrera más mágica del año!</span></div><em>Inscríbete ›</em></div>`; }
 function cincoK(){ USO.inc("5k"); nube({tipo:"interes",taller:"5K Villa Navidad",quien:"The Runners Society",dia:"10 dic",hora:"18:30"});
   openMod(`<div class="k5m">${k5Lluvia(14)}<div class="k5post"><img src="${A.k5}" alt="5K Villa Navidad"></div>
     <div class="k5cd">${k5Falta()}</div><h2>5K Villa Navidad 🏃</h2><div class="meta">Jueves 10 de diciembre · 18:30 · Ritmos 5:30 y 6:30 min/km</div>
