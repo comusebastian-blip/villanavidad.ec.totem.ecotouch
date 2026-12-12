@@ -991,7 +991,8 @@ function hero(){ const n=new Date(), x=nextT(n), el=$("hero"), td=curDay(n);
 function days(){ const n=new Date(), td=curDay(n), el=$("days"); let h="";
   for(let d=2;d<=13;d++){ const c=T.filter(x=>x.d===d).length, dt=new Date(2026,11,d), past=td?d<td:(n>new Date(2026,11,13,23));
     h+=`<div class="day${d===selDay?" sel":""}${past?" past":""}${!c?" none":""}${d===td?" hoy":""}" data-d="${d}"><i>${d===td?"HOY":WD3[dt.getDay()]}</i><b>${d}</b><s>${"<em></em>".repeat(Math.min(c,4))}</s></div>`; }
-  el.innerHTML=h; const s=el.querySelector(".sel"); if(s) s.scrollIntoView({inline:"center",block:"nearest"}); }
+  el.innerHTML=h; const s=el.querySelector(".sel"); if(s){ const er=el.getBoundingClientRect(), sr=s.getBoundingClientRect(); el.scrollLeft+=(sr.left+sr.width/2)-(er.left+er.width/2); } }
+(function(){ const ap=document.getElementById("app"); if(ap) ap.addEventListener("scroll",()=>{ if(ap.scrollLeft||ap.scrollTop){ ap.scrollLeft=0; ap.scrollTop=0; } }); })();
 function cats(){ $("cats").innerHTML='<button class="cat magic" data-finder="0">✨ ¿Cuál es para mí?</button><button class="cat prog" data-prog="1">📋 Programa</button><button class="cat vid" data-vid="1">▶ Video Avant</button><button class="cat cartab" data-carta="1">✉️ Carta a Papá Noel</button>'+(Date.now()<K5.fin?'<button class="cat k5cat" data-k5="1">🏃 Carrera <i class="k5w" role="img" aria-label="5K"></i></button>':'')+''+CATS.map(c=>`<button class="cat${c[0]===selCat?" sel":""}" data-c="${c[0]}">${c[2]?IC[c[2]]:""}${c[1]}</button>`).join(""); }
 function list(){ const n=new Date(), el=$("list");
   const f=x=>(selCat==="all"||(selCat==="familia"?x.fam:selCat==="gratis"?x.precio==="Gratis":x.k===selCat))&&(selPlace==="all"||x.lugar===selPlace);
