@@ -737,6 +737,15 @@ body.mabierto .fall .fl{animation-play-state:paused!important}
 .arres h2{position:relative;font-size:calc(var(--u)*5);margin:calc(var(--u)*.2) 0;color:#fff4dc;text-shadow:0 0 calc(var(--u)*2) var(--ac)}.arstars{position:relative;color:#f3cf7a;font-size:calc(var(--u)*2.4);letter-spacing:.3em;animation:k5ok .8s .5s cubic-bezier(.3,1.6,.5,1) both}
 .arres p{position:relative;font-size:calc(var(--u)*2.1);max-width:calc(var(--u)*42);margin:calc(var(--u)*.8) auto calc(var(--u)*1.4)}
 .lite .arrays{animation:none}
+.gbx{position:relative;width:calc(var(--u)*22);height:calc(var(--u)*24);margin:calc(var(--u)*3) auto calc(var(--u)*2);animation:gbsh .18s ease-in-out infinite alternate}
+@keyframes gbsh{from{transform:rotate(-6deg) translateY(0)}to{transform:rotate(6deg) translateY(calc(var(--u)*-.6))}}
+.gbb{position:absolute;left:calc(var(--u)*1);right:calc(var(--u)*1);bottom:0;height:calc(var(--u)*15);border-radius:calc(var(--u)*1);background:linear-gradient(160deg,#e8423a,#9a0f1c);box-shadow:inset 0 calc(var(--u)*-1) calc(var(--u)*2) #0005,0 calc(var(--u)*1.2) calc(var(--u)*2.4) #000a}
+.gbb i,.gbl i{position:absolute;left:50%;width:calc(var(--u)*3.4);margin-left:calc(var(--u)*-1.7);top:0;bottom:0;background:linear-gradient(90deg,#c8933a,#f6dc8e,#c8933a)}
+.gbl{position:absolute;left:0;right:0;top:calc(var(--u)*4);height:calc(var(--u)*5.4);border-radius:calc(var(--u)*1);background:linear-gradient(160deg,#ff5a4a,#b8101e);box-shadow:0 calc(var(--u)*.6) calc(var(--u)*1.2) #0007;z-index:2;animation:gbop 2.2s ease-in forwards}
+.gbl::before,.gbl::after{content:"";position:absolute;top:calc(var(--u)*-4.2);width:calc(var(--u)*7);height:calc(var(--u)*5);border:calc(var(--u)*1.1) solid #f3cf7a;border-radius:50% 50% 10% 50%;left:calc(50% - calc(var(--u)*7.4));transform:rotate(-20deg)}.gbl::after{left:calc(50% + calc(var(--u)*.4));border-radius:50% 50% 50% 10%;transform:rotate(20deg)}
+@keyframes gbop{0%,82%{transform:translateY(0) rotate(0)}100%{transform:translateY(calc(var(--u)*-14)) rotate(-28deg);opacity:0}}
+.gbsp{position:absolute;left:50%;top:calc(var(--u)*9);width:calc(var(--u)*2);height:calc(var(--u)*2);margin-left:calc(var(--u)*-1);border-radius:50%;background:#fff6d8;box-shadow:0 0 calc(var(--u)*3) calc(var(--u)*2) #f3cf7a;opacity:0;animation:gbsp 2.2s ease-out forwards}
+@keyframes gbsp{0%,80%{opacity:0;transform:scale(.2)}90%{opacity:1}100%{opacity:0;transform:scale(9)}}
 </style>
 
 </head>
@@ -1021,12 +1030,12 @@ const ARTISTAS=[
  ["🕯️","Creador de Luz","Haces velas y luces que iluminan toda la Villa.","#f3cf7a"],
  ["💃","Estrella del Baile","Cuando bailas, hasta los renos se mueven contigo.","#ff6ad5"],
  ["🧸","Diseñador de Juguetes","Inventas los juguetes que Papá Noel quiere copiar.","#c98a4b"],
- ["🎶","Músico Navideño","Tu música hace que la Villa entera cante.","#a77bff"],
+ ["🎺","Músico Navideño","Tu música hace que la Villa entera cante.","#a77bff"],
  ["✂️","Maestro del Papel","Cortas, doblas y pegas: ¡todo lo vuelves arte!","#ff9f43"]];
 function artSug(a){ const n=new Date(), ok=T.filter(x=>+at(x.d,x.h)>+n&&!/c[oó]ctel|taberna/i.test(x.nombre+" "+x.quien)).sort((p,q)=>at(p.d,p.h)-at(q.d,q.h));
   return (a[1].includes("Slime")&&ok.find(x=>/slime/i.test(x.nombre)))||(a[1].includes("Luz")&&ok.find(x=>/vela/i.test(x.nombre)))||ok[0]||null; }
 function duende(){ USO.inc("artista"); const a=ARTISTAS[Math.floor(Math.random()*ARTISTAS.length)], sg=artSug(a);
-  openMod(`<div class="arbox"><small>DESCUBRIENDO TU TALENTO…</small><div class="arslot"><div class="arreel" id="arr">${[...ARTISTAS,...ARTISTAS,...ARTISTAS].map(x=>`<i>${x[0]}</i>`).join("")}<i>${a[0]}</i></div></div><div class="arbar"><b></b></div></div>`); $("mod").classList.add("dnmod");
+  openMod(`<div class="arbox"><small>ABRE TU REGALO Y DESCUBRE TU TALENTO…</small><div class="gbx" id="arr"><div class="gbl"><i></i></div><div class="gbb"><i></i></div><div class="gbsp"></div></div><div class="arbar"><b></b></div></div>`); $("mod").classList.add("dnmod");
   setTimeout(()=>{ if(!$("arr")) return; confetti();
     openMod(`<div class="arres" style="--ac:${a[3]}"><div class="arrays"></div><small>¡ERES UN ARTISTA!</small><div class="aremo">${a[0]}</div><h2>${a[1]}</h2><div class="arstars">★ ★ ★ ★ ★</div><p>${a[2]}</p>
       ${sg?`<div class="dnsug">🎟️ Tu taller ideal: <b>${esc(sg.nombre)}</b> · ${sg.d===curDay()?"hoy":sg.d+" dic"} ${sg.h}</div>`:""}
